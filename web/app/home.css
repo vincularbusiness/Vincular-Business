@@ -483,3 +483,71 @@ main#main~.pie .micro{color:#a0a3ad}
 @keyframes hbPendulo{from{transform:rotate(9deg)}to{transform:rotate(-9deg)}}
 @media(prefers-reduced-motion:reduce){.v3 .hb-llavero{animation:none}}
 @media(max-width:700px){.v3 .hb-llavero{width:32px;margin-left:-16px;top:calc(100% - 10px)}@keyframes hbPendulo{from{transform:rotate(6deg)}to{transform:rotate(-6deg)}}}
+
+/* ===== 2026-12-21 · Tarjeta del gimnasio: captura y celulares lado a lado, sin taparse ===== */
+.v3 .ds.gim .di{background:radial-gradient(120% 90% at 100% 50%,#1c2412,transparent 70%)}
+.v3 .ds.gim .di>img{position:absolute;top:0;left:0;bottom:0;width:calc(100% - 250px);height:100%;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.v3 .ds.gim .gphs{display:flex;position:absolute;right:20px;top:50%;bottom:auto;transform:translateY(-50%);gap:10px}
+.v3 .ds.gim .gphs .ph{width:108px;border-radius:16px;padding:4px;background:#2a2c25;box-shadow:0 14px 22px -8px #000,0 0 0 1px #4a4d40}
+.v3 .ds.gim .gphs .ph:nth-child(2){translate:0 18px}
+@media(max-width:860px){
+  .v3 .ds.gim .di>img{width:calc(100% - 150px);-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+  .v3 .ds.gim .gphs{display:flex;right:10px;gap:6px}
+  .v3 .ds.gim .gphs .ph{width:64px;border-radius:11px;padding:2px}
+  .v3 .ds.gim .gphs img{border-radius:9px}
+  .v3 .ds.gim .gphs .ph:nth-child(2){translate:0 10px}
+}
+@media(max-width:400px){
+  .v3 .ds.gim .di>img{width:calc(100% - 128px)}
+  .v3 .ds.gim .gphs .ph{width:56px}
+}
+
+/* ===== Migración gratis ===== */
+.v3 .mig{padding-top:20px}
+.v3 .mig-c{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,52px)}
+.v3 .mig-t h2{font-size:clamp(1.8rem,3.4vw,2.8rem)}
+.v3 .mig-t .v-lead{margin:18px 0 26px}
+.v3 .mig-p{list-style:none;padding:0;display:grid;gap:14px}
+.v3 .mig-p li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--bg)}
+.v3 .mig-p li>span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--or);color:#1a0d00;font-weight:800}
+.v3 .mig-p b{display:block;font-size:1.02rem}
+.v3 .mig-p p{color:var(--mut);font-size:.93rem;margin-top:2px}
+@media(max-width:900px){.v3 .mig-c{grid-template-columns:minmax(0,1fr);gap:26px}}
+@media(max-width:560px){.v3 .mig-t .v-btn{width:100%;justify-content:center}}
+
+/* ===== Preguntas frecuentes ===== */
+.v3 .faq .head{text-align:center;margin-bottom:30px}
+.v3 .faq-l{max-width:860px;margin:0 auto;display:grid;gap:10px}
+.v3 .faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 20px}
+.v3 .faq summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;font-weight:700;position:relative}
+.v3 .faq summary::-webkit-details-marker{display:none}
+.v3 .faq summary::after{content:"+";position:absolute;right:0;top:12px;font-size:1.4rem;color:var(--ord);font-weight:600}
+.v3 .faq details[open] summary::after{content:"−"}
+.v3 .faq details p{color:var(--mut);padding:0 0 16px}
+
+/* ===== Celular: encabezado compacto y hero adaptado (≤ 560 px) ===== */
+@media(max-width:560px){
+  .v3 .v-nav .w{height:56px;gap:10px}
+  .v3 .v-logo{font-size:1rem;gap:6px;min-width:0}
+  .v3 .v-logo svg{height:1.6em}
+  .v3 .v-nav .v-btn{padding:8px 14px;font-size:.84rem}
+  .v3 .v-hero{padding:26px 0 40px}
+  .v3 .v-hero h1{font-size:clamp(2rem,9vw,2.4rem)}
+  .v3 .v-hero .v-lead{font-size:1.02rem;margin:16px 0 8px}
+  .v3 .tab{transform:none;width:100%}
+  .v3 .body{border-radius:18px;padding:7px}
+  .v3 .body::after{border-radius:18px}
+  .v3 .scr{border-radius:11px}
+  /* la leyenda va debajo de la pantalla: no tapa ni la captura ni el celular */
+  .v3 .cap{position:relative;left:auto;bottom:auto;max-width:none;margin-top:8px;padding:12px 14px;border-radius:12px;box-shadow:none}
+  .v3 .cap strong{font-size:.95rem}
+  .v3 .cap p{font-size:.82rem}
+  .v3 .phs{width:78px;right:6px;top:8px;bottom:auto;transform:none}
+  .v3 .phs .ph{border-radius:14px;padding:3px}
+  .v3 .phs img{border-radius:11px}
+  .v3 .pills{margin-top:18px}
+}
+@media(max-width:380px){
+  .v3 .v-logo span{font-size:.92rem}
+  .v3 .v-nav .v-btn{padding:7px 12px}
+}
