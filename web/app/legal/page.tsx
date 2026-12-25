@@ -34,8 +34,8 @@ export default function Legal() {
           <p>Vincular Business ofrece un sistema de gestión para comercios y servicios de Argentina, su implementación y soporte. Contacto: <a href={`mailto:${CONTACTO.email}`}>{CONTACTO.email}</a> o WhatsApp {CONTACTO.whatsappVisible}.</p>
           <h3>2. Esta web</h3>
           <p>La información de esta web es comercial y orientativa. El alcance, el precio y las condiciones se confirman por escrito antes de contratar.</p>
-          <h3>3. Prueba gratis</h3>
-          <p>El primer mes es gratis y no pedimos tarjeta ni datos de pago. La prueba se ofrece una vez por negocio. Al terminar, podés activar un plan o dejar de usar el sistema sin ningún cargo.</p>
+          <h3>3. Demos</h3>
+          <p>Las demos de esta web son de uso libre, funcionan con datos de ejemplo y sirven para conocer el sistema antes de contratarlo. No son un período de prueba del servicio: el sistema de tu negocio se activa al contratar un plan.</p>
           <h3>4. Suscripción, precios y facturación</h3>
           <p>El sistema se contrata por suscripción mensual o anual. El plan depende de la cantidad de módulos extra que sumes al sistema base. Los precios están en pesos argentinos con el importe final, pueden actualizarse y te avisamos antes de que un cambio se aplique a tu plan. No hay cobros ni renovaciones automáticas. Emitimos factura por cada pago, conforme a la normativa de ARCA.</p>
           <h3>5. Falta de pago</h3>

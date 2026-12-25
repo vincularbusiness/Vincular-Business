@@ -1,6 +1,6 @@
 # Web de Vincular Business (Next.js · Vercel)
 
-Web comercial de vincularbusiness.com.ar: **suscripción mensual con 1 mes gratis**, planes que suben por **cantidad de módulos extra**, demos por rubro, **modo claro y oscuro**.
+Web comercial de vincularbusiness.com.ar: **suscripción mensual**, planes que suben por **cantidad de módulos extra**, demos por rubro, **modo claro y oscuro**.
 
 ## Qué editar
 Todo el contenido está en **`lib/sitio.ts`**:

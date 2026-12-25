@@ -16,7 +16,7 @@ export const CONTACTO = {
 };
 
 export const wa = (msg: string) => `https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(msg)}`;
-export const WA_PRUEBA = wa('Hola! Quiero probar 14 días gratis del Sistema Vincular Business.');
+export const WA_PRUEBA = wa('Hola! Quiero conocer el Sistema Vincular Business.');
 
 // ---------- Demos (solo las nuevas) ----------
 export type Demo = {
@@ -344,8 +344,8 @@ export const CLIENTES = [
 export const PREGUNTAS = [
   { p: '¿Me pasan los datos de mi sistema actual?', r: 'Sí, y es gratis. Pasamos tus productos y precios, clientes con sus saldos, proveedores y stock desde Excel, una planilla u otro sistema. Antes hacemos un respaldo de todo, revisamos con vos que los totales coincidan y tu sistema viejo queda como estaba.' },
   { p: '¿Tiene notificaciones push?', r: 'Sí, para gastronomía, heladería y cafetería: el cliente recibe un aviso en el celular cuando su pedido está listo. En los demás rubros los avisos llegan por WhatsApp.' },
-  { p: '¿Necesito tarjeta para los 14 días gratis?', r: 'No. Nos escribís por WhatsApp, dejamos tu sistema listo con tus productos y lo usás 14 días sin pagar nada ni dejar datos de pago.' },
-  { p: '¿Qué pasa cuando termina el mes?', r: 'Elegís tu plan y el período (mensual, trimestral, semestral, anual o por 2 años) y lo pagás por transferencia. No hay cobros ni renovaciones automáticas: seguís solo si activás un plan, y tus datos siempre son tuyos.' },
+  { p: '¿Puedo ver el sistema antes de contratarlo?', r: 'Sí. Entrá a la demo de tu rubro desde esta web y recorrela con datos de ejemplo, sin registrarte. Si te sirve, escribinos por WhatsApp y armamos el tuyo con tus productos.' },
+  { p: '¿Cómo se paga?', r: 'Elegís tu plan y el período (mensual, trimestral, semestral, anual o por 2 años) y lo pagás por transferencia. No hay cobros ni renovaciones automáticas: seguís solo si renovás tu plan, y tus datos siempre son tuyos.' },
   { p: '¿Dónde veo mis pagos y pido soporte?', r: 'En el portal del cliente: ves tu contrato, tus pagos y el estado de tu servicio, y hablás directo con soporte. Tus datos además se respaldan en nuestra nube.' },
   { p: '¿Tienen descuento por recomendar?', r: 'Sí. Cada 3 negocios que nos recomiendes y activen su plan, tenés 10 % de descuento en tu próximo pago. Tu código de recomendación está en el portal del cliente.' },
   { p: '¿Cómo funcionan los planes?', r: 'Todos incluyen el sistema base completo. El plan sube según cuántos módulos extra sumás: ninguno (Base), uno (Crecer), tres (Pro) o todos (Total). Podés cambiar de plan cuando quieras.' },

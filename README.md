@@ -12,4 +12,4 @@ La tarjeta digital de Nicolás vive en su propio repositorio: https://github.com
 
 ## Web nueva en Next.js (Vercel)
 
-La carpeta [`web/`](web/README.md) tiene la web nueva: suscripción con 1 mes gratis, planes por cantidad de módulos, demos por rubro y modo claro/oscuro. Se publica en Vercel.
+La carpeta [`web/`](web/README.md) tiene la web nueva: suscripción, planes por cantidad de módulos, demos por rubro y modo claro/oscuro. Se publica en Vercel.
