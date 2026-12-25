@@ -125,7 +125,7 @@ function estado(){const N=NBS();modal(`<h2>☁️ Respaldo en la nube</h2><p><b>
  <p class="sm" style="margin-top:.7rem">Si cambiás de computadora o celular, entrá a <b>${esc(location.host)}/gratis/usar</b> y tocá «Respaldar en la nube» con el mismo correo: vas a poder recuperar todo.</p>`,m=>{
   m.querySelector('[data-x]').onclick=close;m.querySelector('[data-now]').onclick=async()=>{await sync('manual');estado();};
   m.querySelector('[data-out]').onclick=()=>{sess=null;prof=null;jset(LS_SESS,null);NBS().on=false;save(false);close();banners();toast('Sesión cerrada. Tus datos siguen en este dispositivo.');};});}
-function abrir(){if(sess&&prof)return estado();const p=jget(LS_PEND)||{};form({name:p.name,pais:p.pais,wa:p.wa,email:p.email,rubro:p.rubro,terms:p.terms,partners:p.partners});}
+function abrir(){if(sess&&prof)return estado();const p=jget(LS_PEND)||{},c=S.contacto||{};form({name:p.name||c.nombre,pais:p.pais,wa:p.wa||String(c.tel||'').replace(/^549?/,''),email:p.email,rubro:p.rubro,terms:p.terms,partners:p.partners});}
 window.vbNube=abrir;
 
 /* --- indicador y banner --- */

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>VB Punto de Venta · Edición gratuita</title>
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://wjbykgiomwjgafhmfrpy.supabase.co; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://wjbykgiomwjgafhmfrpy.supabase.co https://firestore.googleapis.com; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='24' fill='%23000'/%3E%3Cg transform='translate(16.4 23) scale(.62)'%3E%3Cpath d='M8 20 L38 80 L68 20' fill='none' stroke='%23fff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg fill='none' stroke='%23FF7A1A' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M82 18a22 22 0 0 1 0 26'/%3E%3Cpath d='M97 7a40 40 0 0 1 0 48'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root{--bg:#f4f4f1;--s1:#fff;--s2:#efefea;--ln:rgba(16,17,19,.12);--tx:#111214;--mut:#5b616c;--or:#ff7a1a;--ortx:#b8430a;--ors:rgba(255,122,26,.12);--ok:#15803d;--oks:rgba(21,128,61,.1);--no:#b42318;--nos:rgba(180,35,24,.09);--wa:#f59e0b;--was:rgba(245,158,11,.14);--r:20px;--sh:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.06);--side:#0b0b0d;--inv:#111214;--invtx:#fff}
@@ -280,7 +280,7 @@ html[data-theme=light] #wz .wz>.card{background:#fff!important;border-color:rgba
 /* WEB = se usa desde el navegador (vincularbusiness.com.ar/gratis). Instalado = se abre desde file:// con el acceso directo. */
 const WEB=location.protocol!=='file:';
 const INSTALA=['Visita a tu negocio e instalación como programa en tu computadora','Carga de tus productos y precios desde la lista que nos pases','Impresora de tickets y lector de códigos configurados','Capacitación en el local: vender, caja, cierre y copias de seguridad','Copias de seguridad explicadas y la primera hecha con vos','Consultas por WhatsApp durante 30 días'];
-const APP={name:'VB Punto de Venta',ed:'Edición gratuita',ver:'1.4.2',web:'https://vincularbusiness.com.ar',wa:'5493874484132'};
+const APP={name:'VB Punto de Venta',ed:'Edición gratuita',ver:'1.5.0',web:'https://vincularbusiness.com.ar',wa:'5493874484132'};
 const DB='vb-puntodeventa',KEY='state';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -380,8 +380,9 @@ function banners(){if(!S.setup.done)return;const b=[],k=bkState();
   b.push(`<div class="bn ${urg?'no':'wa'}"><span>💾 <b>${k.days===null?'Todavía no hiciste ninguna copia de seguridad.':'Tu última copia de seguridad es de hace '+k.days+' días.'}</b> Tus datos están sólo en esta computadora: si se rompe, se formatea o se pierde, se pierden. Guardá una copia en un pendrive o en tu correo.</span><button class="btn sm ${urg?'dk':''}" data-bk>Guardar copia ahora</button></div>`);}
  if(WEB&&cur==='inicio')b.push(`<div class="bn wa"><span>🌐 <b>Estás usando la versión en el navegador.</b> Los datos quedan guardados en este navegador: si borrás el historial o cambiás de computadora, se pierden. Hacé copias seguido, o <b>pedí que te lo instalemos</b> como programa en tu computadora.</span><button class="btn sm pr" data-go2="mejorar">Que me lo instalen</button></div>`);
  if(cur==='inicio'&&S.sales.length>=20&&now()>(S.upsell.snooze||0))b.push(`<div class="bn up"><span>🚀 <b>¿Tu negocio está creciendo?</b> Con el Sistema VB completo tenés nube (copias automáticas), varias cajas, tienda online, clientes y mucho más.</span><button class="btn sm pr" data-go2="mejorar">Ver opciones</button><button class="btn sm" data-snz title="Ocultar por 15 días">✕</button></div>`);
+ if(WEB&&cur==='inicio'&&!S.contacto&&now()>(S.ctoSnooze||0))b.push(`<div class="bn up"><span>🤝 <b>Dejanos tu WhatsApp</b> y te damos soporte gratis. Son dos datos.</span><button class="btn sm pr" data-cto>Completar</button><button class="btn sm" data-ctox title="Ocultar por 30 días" aria-label="Ocultar por 30 días">✕</button></div>`);
  $('#banners').innerHTML=b.join('');}
-$('#banners').addEventListener('click',e=>{if(e.target.closest('[data-bk]'))backup();const g=e.target.closest('[data-go2]');if(g)go(g.dataset.go2);if(e.target.closest('[data-snz]')){S.upsell.snooze=now()+15*864e5;save(false);banners();}});
+$('#banners').addEventListener('click',e=>{if(e.target.closest('[data-bk]'))backup();const g=e.target.closest('[data-go2]');if(g)go(g.dataset.go2);if(e.target.closest('[data-cto]'))contactoPedir();if(e.target.closest('[data-ctox]')){S.ctoSnooze=now()+30*864e5;save(false);banners();}if(e.target.closest('[data-snz]')){S.upsell.snooze=now()+15*864e5;save(false);banners();}});
 $('#bkBtn').onclick=()=>backup();
 
 /* ---------- copias de seguridad ---------- */
@@ -823,28 +824,49 @@ V.ayuda=function(){$('#view').innerHTML=`<div class="card help" style="max-width
 <table class="t" style="max-width:700px"><tr><td><kbd>F1</kbd> Efectivo</td><td><kbd>F2</kbd> Débito</td><td><kbd>F3</kbd> Crédito</td></tr><tr><td><kbd>F4</kbd> Cta. cte. / Fiado</td><td><kbd>F5</kbd> Nota de crédito</td><td><kbd>F6</kbd> Reintegro</td></tr><tr><td><kbd>F7</kbd> Borrar operación</td><td><kbd>F8</kbd> Sin ARCA</td><td><kbd>F9</kbd> Cantidad</td></tr><tr><td><kbd>F10</kbd> Precio</td><td><kbd>F11</kbd> Buscar</td><td><kbd>F12</kbd> Cobrar</td></tr></table>
 <ul><li>Escribí <b>3*</b> y escaneá (o escribí el código) para sumar 3 unidades de una vez.</li><li><b>Nota de crédito</b>: devolución total o parcial de una venta; podés reponer el stock y devolver el dinero de la caja o de la cuenta corriente.</li><li><b>Reintegro</b>: devuelve efectivo de la caja sin una venta puntual y queda registrado.</li></ul>
 <h2>Cuentas corrientes y stock</h2><p>En <b>Gestión de caja → Cuentas corrientes</b> ves lo que te debe cada cliente, cobrás sus pagos y consultás sus movimientos. En <b>Productos y stock → Stock</b> sumás mercadería, ajustás el conteo y ves los últimos movimientos.</p>
-<h2>Preguntas frecuentes</h2><ul><li><b>¿Necesita internet?</b> No. Sólo para abrir WhatsApp o la web de Vincular Business.</li><li><b>¿Puedo usarlo en dos computadoras a la vez?</b> No: cada computadora tiene sus propios datos. Para varias cajas conectadas está el Sistema VB con nube.</li><li><b>¿Es factura?</b> No, el ticket es un comprobante interno.</li><li><b>¿Vincular Business ve mis datos?</b> No. No salen nunca de esta computadora.</li></ul>
+<h2>Preguntas frecuentes</h2><ul><li><b>¿Necesita internet?</b> No. Sólo para abrir WhatsApp o la web de Vincular Business.</li><li><b>¿Puedo usarlo en dos computadoras a la vez?</b> No: cada computadora tiene sus propios datos. Para varias cajas conectadas está el Sistema VB con nube.</li><li><b>¿Es factura?</b> No, el ticket es un comprobante interno.</li><li><b>¿Vincular Business ve mis datos?</b> Tus ventas, productos y clientes no salen de esta computadora, salvo que actives el respaldo en la nube. ${WEB?'Sólo nos llegan tu nombre, tu WhatsApp, el negocio y el rubro, para darte soporte.':''}</li></ul>
 <h2>¿Necesitás ayuda o querés más?</h2><div class="row"><button class="btn" data-wa="Hola Vincular Business, necesito ayuda con VB Punto de Venta (edición gratuita).">💬 Ayuda por WhatsApp</button><button class="btn pr" data-go3="mejorar">🚀 Mejorá tu sistema</button></div></div>`;bindCommon();};
+
+/* ---------- contacto (sólo versión navegador) ----------
+   Al portal de Vincular Business llegan nombre, WhatsApp, negocio y rubro. Nunca ventas, productos ni clientes.
+   Si no hay internet queda pendiente y se manda solo. El id es fijo por equipo: un reintento no lo duplica. */
+function telLimpio(x){let d=String(x||'').replace(/\D/g,'').replace(/^00/,'').replace(/^0+/,'');if(d.length>10&&!d.startsWith('54'))d=d.replace(/^(\d{2,4})15(\d{6,8})$/,'$1$2');return d.length>=10&&d.length<=13?d:'';}
+const CTO='https://firestore.googleapis.com/v1/projects/rave-holding/databases/(default)/documents/svb_inbox?key=AIzaSyCIm2QWiHGuMU846qtfoSBdi4j_7tfDedA&documentId=';
+function contactoGuardar(nombre,tel){const u=crypto.getRandomValues(new Uint8Array(15));S.contacto={id:'free_'+[...u].map(b=>b.toString(16).padStart(2,'0')).join(''),nombre:nombre.slice(0,80),tel,ok:0,at:now()};save();contactoEnviar();}
+let ctoBusy=false;
+async function contactoEnviar(){const c=S.contacto;if(!WEB||ctoBusy||!c||c.ok||!c.id||!navigator.onLine)return;ctoBusy=true;
+ try{const s=v=>({stringValue:String(v||'')}),i=v=>({integerValue:String(v)}),b=v=>({booleanValue:v}),t=Date.now(),neg=(S.biz.name||'').slice(0,120),
+  txt='Usa el Punto de venta FREE en el navegador ('+APP.ver+').\nNegocio: '+(neg||'—')+'\nRubro: '+((S.biz.rubro||'').slice(0,60)||'—')+'\nAceptó que lo contactemos por soporte y mejoras el '+fD(c.at)+'.';
+  const r=await fetch(CTO+c.id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{name:s(c.nombre),phone:s(c.tel),email:s(''),business:s(neg),topic:s('free'),status:s('new'),channel:s('free'),createdAt:i(t),updatedAt:i(t),lastFrom:s('visitor'),unreadStaff:b(true),unreadVisitor:b(false),assignedTo:{nullValue:null},
+   messages:{arrayValue:{values:[{mapValue:{fields:{from:s('visitor'),name:s(c.nombre),body:s(txt),at:i(t)}}}]}}}})});
+  if(r.ok||r.status===409){c.ok=now();save(false);}}catch(e){}ctoBusy=false;}
+window.addEventListener('online',contactoEnviar);
+function contactoPedir(){modal(`<h2>🤝 ¿Cómo te contactamos?</h2><p class="sm">Para darte soporte y avisarte de mejoras. Tus ventas, productos y clientes no nos llegan.</p>
+ <label class="f"><span>Tu nombre *</span><input class="in" id="cn" autocomplete="name" maxlength="80" value="${esc(S.setup.acceptedBy||'')}"></label><label class="f"><span>WhatsApp *</span><input class="in" id="ct" inputmode="tel" autocomplete="tel-national" maxlength="24" placeholder="Ej.: 387 4123456" value="${esc(S.biz.phone||'')}"></label>
+ <p class="mut sm">Al guardar aceptás que Vincular Business use estos datos para contactarte. <a href="/legal#privacidad" target="_blank" rel="noopener">Privacidad</a></p><div class="row" style="justify-content:flex-end"><button class="btn" data-x>Ahora no</button><button class="btn pr" id="cg">Guardar</button></div>`,m=>{
+  m.querySelector('[data-x]').onclick=close;m.querySelector('#cg').onclick=()=>{const n=m.querySelector('#cn').value.trim(),v=m.querySelector('#ct').value.trim(),tel=telLimpio(v);if(n.length<2)return toast('Escribí tu nombre');if(!tel)return toast('Revisá el WhatsApp: característica y número, sin 0 ni 15');
+   if(!S.biz.phone)S.biz.phone=v;contactoGuardar(n,tel);close();banners();toast('✔ ¡Gracias! Ya podemos ayudarte');};});}
 
 /* ---------- primer uso ---------- */
 function wizard(){$('#app').hidden=true;let w=$('#wz');if(!w){w=document.createElement('div');w.id='wz';document.body.appendChild(w);}
  w.innerHTML=`<div class="wz"><div class="card"><div class="row" style="margin-bottom:.4rem"><svg viewBox="0 0 96 96" width="44" height="44"><rect width="96" height="96" rx="24" fill="#000"/><g transform="translate(16.4 23) scale(.62)"><path d="M8 20 L38 80 L68 20" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke="#FF7A1A" stroke-width="8" stroke-linecap="round"><path d="M82 18a22 22 0 0 1 0 26"/><path d="M97 7a40 40 0 0 1 0 48"/></g></g></svg><div><h2 style="margin:0">Bienvenido a VB Punto de Venta</h2><span class="free">EDICIÓN GRATUITA</span></div></div>
- <p class="mut">Configuremos tu negocio en un minuto. Todo lo podés cambiar después en Configuración.</p>
+ <p class="mut">Cuatro datos y empezás a vender. Después los podés cambiar en Configuración.</p>
  <label class="f"><span>Nombre del negocio *</span><input class="in" id="w1" autofocus placeholder="Ej.: Almacén Don José"></label>
- <div class="grid" style="grid-template-columns:1fr 1fr;gap:.6rem"><label class="f"><span>Rubro</span><input class="in" id="w5" placeholder="Ej.: almacén, kiosco, ferretería"></label><label class="f"><span>Dirección</span><input class="in" id="w2"></label></div>
- <div class="grid" style="grid-template-columns:1fr 1fr;gap:.6rem"><label class="f"><span>Teléfono / WhatsApp</span><input class="in" id="w3"></label><label class="f"><span>Tu nombre (responsable)</span><input class="in" id="w4"></label></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem"><label class="f"><span>Tu nombre${WEB?' *':''}</span><input class="in" id="w4" autocomplete="name" maxlength="80" placeholder="Ej.: María Gómez"></label><label class="f"><span>WhatsApp${WEB?' *':''}</span><input class="in" id="w3" inputmode="tel" autocomplete="tel-national" maxlength="24" placeholder="Ej.: 387 4123456"></label></div>
+ <label class="f"><span>Rubro (opcional)</span><input class="in" id="w5" maxlength="60" placeholder="Ej.: almacén, kiosco, ferretería"></label>
+ ${WEB?'<p class="mut sm" style="margin:.2rem 0 0">🤝 Tu nombre y tu WhatsApp nos llegan para darte soporte y avisarte de mejoras. <b>Tus ventas, productos y clientes no.</b></p>':''}
  <div class="card" style="box-shadow:none;background:var(--was);border-color:rgba(245,158,11,.45);margin-top:.8rem"><b>⚠ Importante — leé antes de empezar</b><ul class="sm" style="margin:.4rem 0;padding-left:1.1rem">
-  ${WEB?'<li><b>Versión en el navegador:</b> tus datos quedan guardados en <b>este navegador de esta computadora</b>. Si borrás el historial o los datos de navegación, o usás otra computadora, <b>no los vas a ver</b>.</li>':''}<li>Este programa funciona <b>en esta computadora</b>. Mientras no actives el <b>respaldo gratis en la nube</b>, tus datos quedan sólo acá: nosotros no los vemos ni podemos recuperarlos.</li>
+  ${WEB?'<li><b>Versión en el navegador:</b> tus datos quedan guardados en <b>este navegador de esta computadora</b>. Si borrás el historial o los datos de navegación, o usás otra computadora, <b>no los vas a ver</b>.</li>':''}<li>Este programa funciona <b>en esta computadora</b>. Mientras no actives el <b>respaldo gratis en la nube</b>, tus ventas, productos y clientes quedan sólo acá: nosotros no los vemos ni podemos recuperarlos.</li>
   <li><b>Vos sos responsable de hacer copias de seguridad</b> (botón 💾 Copia) y guardarlas fuera de la computadora (pendrive, correo o Drive).</li>
   <li>Se entrega <b>«tal cual»</b>, sin garantías. Vincular Business no se responsabiliza por pérdidas de datos, fallas del equipo, virus o errores de carga.</li>
   <li>El ticket es un comprobante interno: <b>no reemplaza a la factura</b>.</li></ul>
-  <label class="row" style="gap:.5rem;align-items:flex-start;flex-wrap:nowrap;margin-top:.4rem;cursor:pointer"><input type="checkbox" id="wok" style="width:20px;height:20px;margin-top:2px"><span class="sm"><b>Leí y acepto.</b> Entiendo que, si no activo el respaldo gratis en la nube, mis datos quedan sólo en esta computadora y hacer copias de seguridad es mi responsabilidad.</span></label></div>
- <label class="row" style="gap:.5rem;align-items:flex-start;flex-wrap:nowrap;margin-top:.7rem;cursor:pointer"><input type="checkbox" id="wnov" style="width:20px;height:20px;margin-top:2px"><span class="sm"><b>Quiero ayuda y novedades por WhatsApp</b> (opcional). Al empezar se abre WhatsApp con un mensaje para Vincular Business; lo enviás vos.</span></label>
+  <label class="row" style="gap:.5rem;align-items:flex-start;flex-wrap:nowrap;margin-top:.4rem;cursor:pointer"><input type="checkbox" id="wok" style="width:20px;height:20px;margin-top:2px"><span class="sm"><b>Leí y acepto.</b> Entiendo que, si no activo el respaldo gratis en la nube, mis datos quedan sólo en esta computadora y hacer copias de seguridad es mi responsabilidad.${WEB?' Acepto que Vincular Business guarde mis datos de contacto para darme soporte y avisarme de mejoras (<a href="/legal#privacidad" target="_blank" rel="noopener">privacidad</a>).':''}</span></label></div>
  <div class="row" style="justify-content:flex-end;margin-top:1rem"><button class="btn" id="wrs">♻ Ya tengo una copia: restaurar</button><button class="btn pr lg" id="wgo">Empezar</button></div></div>
  <p class="mut sm" style="text-align:center">VB Punto de Venta ${APP.ver} · Vincular Business · vincularbusiness.com.ar</p></div>`;
  w.querySelector('#wrs').onclick=()=>{if(!w.querySelector('#wok').checked)return toast('Primero leé y aceptá el aviso');restore();};
- w.querySelector('#wgo').onclick=()=>{const n=w.querySelector('#w1').value.trim();if(!n)return toast('Escribí el nombre del negocio');if(!w.querySelector('#wok').checked)return toast('Tenés que aceptar el aviso para continuar');
-  Object.assign(S.biz,{name:n,addr:w.querySelector('#w2').value.trim(),phone:w.querySelector('#w3').value.trim(),rubro:w.querySelector('#w5').value.trim()});if(w.querySelector('#wnov').checked){const t='Hola Vincular Business! Empecé a usar VB Punto de Venta gratis y quiero recibir ayuda y novedades.\n\nNegocio: '+n+'\nRubro: '+(S.biz.rubro||'—')+'\nNombre: '+(w.querySelector('#w4').value.trim()||'—')+'\n('+(WEB?'versión navegador':'versión instalada')+' '+APP.ver+')';window.open('https://wa.me/'+APP.wa+'?text='+encodeURIComponent(t),'_blank','noopener');}S.setup={done:true,acceptedAt:now(),acceptedBy:w.querySelector('#w4').value.trim(),ver:APP.ver};lg('Sistema configurado');save();start();};}
+ w.querySelector('#wgo').onclick=()=>{const v=i=>w.querySelector(i).value.trim(),n=v('#w1'),quien=v('#w4'),tel=telLimpio(v('#w3'));if(!n)return toast('Escribí el nombre del negocio');
+  if(WEB&&quien.length<2)return toast('Escribí tu nombre');if((WEB||v('#w3'))&&!tel)return toast('Revisá el WhatsApp: característica y número, sin 0 ni 15');if(!w.querySelector('#wok').checked)return toast('Tenés que aceptar el aviso para continuar');
+  Object.assign(S.biz,{name:n,phone:v('#w3'),rubro:v('#w5')});S.setup={done:true,acceptedAt:now(),acceptedBy:quien,ver:APP.ver};if(WEB)contactoGuardar(quien,tel);lg('Sistema configurado');save();start();};}
 
 /* ---------- PIN ---------- */
 let unlocked=false;
@@ -855,7 +877,7 @@ function lock(){try{themeApply();}catch(e){}let l=$("#lk");if(!l){l=document.cre
  const i=l.querySelector('#lp');setTimeout(()=>i.focus(),30);const ok=()=>{if(i.value===S.pin){unlocked=true;l.remove();start();}else{i.value='';toast('PIN incorrecto');}};l.querySelector('#lgo').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter')ok();};l.querySelector('#lrs').onclick=e=>{e.preventDefault();restore();};}
 
 /* ---------- arranque ---------- */
-function start(){const wz=$('#wz');if(!S.setup.done){wizard();return;}if(wz)wz.remove();if(S.pin&&!unlocked){$('#app').hidden=true;lock();return;}$('#app').hidden=false;lockUI();themeApply();go(cur);}
+function start(){const wz=$('#wz');if(!S.setup.done){wizard();return;}if(wz)wz.remove();if(S.pin&&!unlocked){$('#app').hidden=true;lock();return;}$('#app').hidden=false;lockUI();themeApply();go(cur);contactoEnviar();}
 window.addEventListener('beforeunload',e=>{if(CART.length){e.preventDefault();e.returnValue='';}});
 (async()=>{try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}const st=await load();if(st&&st.setup)S=fix(st);themeApply();start();})();
 </script>
@@ -987,7 +1009,7 @@ function estado(){const N=NBS();modal(`<h2>☁️ Respaldo en la nube</h2><p><b>
  <p class="sm" style="margin-top:.7rem">Si cambiás de computadora o celular, entrá a <b>${esc(location.host)}/gratis/usar</b> y tocá «Respaldar en la nube» con el mismo correo: vas a poder recuperar todo.</p>`,m=>{
   m.querySelector('[data-x]').onclick=close;m.querySelector('[data-now]').onclick=async()=>{await sync('manual');estado();};
   m.querySelector('[data-out]').onclick=()=>{sess=null;prof=null;jset(LS_SESS,null);NBS().on=false;save(false);close();banners();toast('Sesión cerrada. Tus datos siguen en este dispositivo.');};});}
-function abrir(){if(sess&&prof)return estado();const p=jget(LS_PEND)||{};form({name:p.name,pais:p.pais,wa:p.wa,email:p.email,rubro:p.rubro,terms:p.terms,partners:p.partners});}
+function abrir(){if(sess&&prof)return estado();const p=jget(LS_PEND)||{},c=S.contacto||{};form({name:p.name||c.nombre,pais:p.pais,wa:p.wa||String(c.tel||'').replace(/^549?/,''),email:p.email,rubro:p.rubro,terms:p.terms,partners:p.partners});}
 window.vbNube=abrir;
 
 /* --- indicador y banner --- */

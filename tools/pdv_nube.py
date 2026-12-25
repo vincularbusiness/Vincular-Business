@@ -11,7 +11,7 @@ s=(W/'pdv/index.html').read_text(encoding='utf8')
 js=(T/'free/nube.src.js').read_text(encoding='utf8').replace('__VB_SUPABASE_URL__',url).replace('__VB_SUPABASE_KEY__',key)
 s=re.sub(r'\n?<!--vb-nube-->.*?<!--/vb-nube-->\n?','\n',s,flags=re.S)
 csp=re.search(r'(Content-Security-Policy" content=")([^"]*)"',s)
-pol=re.sub(r"connect-src [^;]*","connect-src "+url,csp.group(2))
+pol=re.sub(r"connect-src [^;]*","connect-src "+url+" https://firestore.googleapis.com",csp.group(2))
 s=s[:csp.start(2)]+pol+s[csp.end(2):]
 i=s.rindex('</body>')
 s=s[:i]+'<!--vb-nube--><script>\n'+js+'\n</script><!--/vb-nube-->\n'+s[i:]
