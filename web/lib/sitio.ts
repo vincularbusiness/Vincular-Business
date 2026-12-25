@@ -277,8 +277,8 @@ export const VISTAS: Vista[] = [
 // Recomendá y ganá
 export const RECOMIENDA = { cada: 3, descuento: 10 }; // cada 3 negocios activos: 10 % en el próximo pago
 
-export const PORTAL = 'https://vincularbusiness.com.ar/portal/#/acceso';
-export const SOPORTE = 'https://vincularbusiness.com.ar/portal/#/contacto';
+export const PORTAL = '/portal';
+export const SOPORTE = '/portal#/contacto';
 
 export const INCLUYE_TODOS = [
   'Sistema base completo con factura ARCA',

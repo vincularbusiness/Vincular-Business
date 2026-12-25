@@ -17,6 +17,7 @@ export function V3Nav() {
     <div className="v-nav"><div className="w">
       <V3Logo />
       <nav><a href="/#problemas">Problemas que resolvemos</a><a href="/#demos">Demos</a><a href="/#nfc">NFC</a><a href="/#planes">Planes</a></nav>
+      <a className="v-btn s v-cli" href="/portal" aria-label="Ingresar al portal de clientes">Ingresar</a>
       <a className="v-btn s" href="/">Volver al inicio</a>
     </div></div>
   );
@@ -36,7 +37,7 @@ export function Pie() {
           </p>
         </div>
         <nav aria-label="Clientes"><h4>Clientes</h4>
-          <a href={PORTAL} target="_blank" rel="noopener noreferrer">Portal del cliente</a>
+          <a href={PORTAL}>Portal del cliente</a>
           <a href="/gratis">Punto de venta gratis</a>
         </nav>
         <nav aria-label="Legal"><h4>Legal</h4>

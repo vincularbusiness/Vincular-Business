@@ -553,3 +553,10 @@ main#main~.pie .micro{color:#a0a3ad}
   .v3 .v-logo span{font-size:.92rem}
   .v3 .v-nav .v-btn{padding:7px 12px}
 }
+
+/* ===== Acceso de clientes en el encabezado ===== */
+.v3 .v-nav nav{margin:0 auto}
+.v3 .v-nav .v-cli{margin-right:12px;color:#121316}
+@media(max-width:980px){.v3 .v-nav .v-cli{margin-left:auto}}
+@media(max-width:560px){.v3 .v-nav .v-cli{margin-right:0;padding:8px 13px;background:none}}
+@media(max-width:380px){.v3 .v-nav .w{gap:6px}.v3 .v-nav .v-cli{padding:7px 10px}}

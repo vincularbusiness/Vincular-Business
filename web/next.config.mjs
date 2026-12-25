@@ -27,6 +27,8 @@ const config = {
   async headers() {
     return [
       { source: '/:path*', headers: seguridad },
+      // el asistente de voz del portal necesita el micrófono (el navegador igual le pide permiso a la persona)
+      { source: '/portal/:path*', headers: [{ key: 'Permissions-Policy', value: 'camera=(), microphone=(self), geolocation=()' }, { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }, { key: 'CDN-Cache-Control', value: 'max-age=60' }, { key: 'Vercel-CDN-Cache-Control', value: 'max-age=60' }] },
       { source: '/cartera/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'no-store' }] },
       { source: '/admin/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'no-store' }] },
       { source: '/pdv/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }, { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }] },
