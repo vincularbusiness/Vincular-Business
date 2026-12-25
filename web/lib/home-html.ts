@@ -38,13 +38,24 @@ const migracion = () =>
     .map(([t, d], i) => `<li><span>${i + 1}</span><div><b>${t}</b><p>${d}</p></div></li>`).join('') +
   '</ol></div></div></section>';
 
+const seguridad = () =>
+  '<section class="blk seg" id="seguridad"><div class="w"><div class="seg-h"><span class="eyb">Cobertura de seguridad y doble respaldo</span><h2>Tus datos, seguros y <em>siempre tuyos</em>.</h2>' +
+  '<p class="v-lead">Vos te ocupás de vender. Nosotros, de cuidar tu información.</p></div><ul class="seg-l">' +
+  [['<path d="M4 6h16v9H4zM9 19h6M12 15v4"/>', 'Doble respaldo', 'Tus ventas, productos y clientes quedan en tu equipo y también en la nube, con copia automática todos los días.'],
+   ['<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4"/>', 'Cobertura de seguridad', 'La información viaja cifrada y ningún otro comercio puede ver la tuya.'],
+   ['<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6M16 5a3.5 3.5 0 010 6M18 14.5c2 .8 3 2.7 3 5.5"/>', 'Cada uno ve lo suyo', 'Cada empleado entra con su usuario y vos decidís qué puede ver y hacer.'],
+   ['<path d="M12 3v11M8 10l4 4 4-4M4 17v3h16v-3"/>', 'Te los llevás cuando quieras', 'Si un día decidís irte, te ayudamos a exportar todo.']]
+    .map(([i, t, d]) => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg><b>${t}</b><p>${d}</p></li>`).join('') +
+  '</ul><p class="seg-n">El respaldo en la nube corresponde a los sistemas con la nube activada.</p></div></section>';
+
+// Las preguntas arrancan cerradas: se despliegan con el botón (y solas si se llega desde un enlace a #faq)
 const faq = () =>
-  '<section class="blk faq" id="faq" style="padding-top:10px"><div class="w"><div class="head"><span class="eyb">Preguntas frecuentes</span><h2>Lo que nos <em>preguntan siempre</em>.</h2></div><div class="faq-l">' +
+  '<section class="blk faq" id="faq" style="padding-top:10px"><div class="w"><details class="faq-t"><summary><span class="v-btn p">Preguntas frecuentes</span></summary><div class="faq-l">' +
   PREGUNTAS.map((q) => `<details><summary>${esc(q.p)}</summary><p>${esc(q.r)}</p></details>`).join('') +
-  '</div></div></section>';
+  '</div></details></div></section>';
 
 export const homeHtml = () =>
-  PLANTILLA.replace('__MIGRACION__', migracion).replace('__FAQ__', faq).replace(/<p class="mini">M\u00e1s de 20 demos[^<]*<\/p>/, () => masDemos()).replace(/__DEMO_(\w+)__/g, (_m, id: string) => {
+  PLANTILLA.replace('__MIGRACION__', () => migracion() + seguridad()).replace('__FAQ__', faq).replace(/<p class="mini">M\u00e1s de 20 demos[^<]*<\/p>/, () => masDemos()).replace(/__DEMO_(\w+)__/g, (_m, id: string) => {
     const d = DEMOS.find((x) => x.id === id);
     return d ? demoUrl(d) : '#demos';
   });

@@ -98,6 +98,7 @@ function abrirVisor(url,nombre){cerrarVisor();clearInterval(dT);
 const onKey=e=>{if(e.key==='Escape')cerrarVisor()};document.addEventListener('keydown',onKey);
 dsl.parentElement.addEventListener('click',e=>{const a=e.target.closest('a.ds,a.dc,a.dr');if(!a)return;e.preventDefault();abrirVisor(a.getAttribute('href'),(a.dataset.t||a.querySelector('b').textContent))});
 
+if(location.hash==='#faq'){const f=document.querySelector('.faq-t');if(f)f.open=true}
 document.querySelectorAll('.nfc').forEach(el=>mkObs(([e])=>el.classList.toggle('paused',!e.isIntersecting)).observe(el));
 return()=>{cerrarVisor();document.removeEventListener('keydown',onKey);clearInterval(timer);clearInterval(dT);cancelAnimationFrame(lgRaf);OBS.forEach(o=>o.disconnect());document.removeEventListener('visibilitychange',onVis)};
 }

@@ -343,6 +343,7 @@ export const CLIENTES = [
 // ---------- Preguntas ----------
 export const PREGUNTAS = [
   { p: '¿Me pasan los datos de mi sistema actual?', r: 'Sí, y es gratis. Pasamos tus productos y precios, clientes con sus saldos, proveedores y stock desde Excel, una planilla u otro sistema. Antes hacemos un respaldo de todo, revisamos con vos que los totales coincidan y tu sistema viejo queda como estaba.' },
+  { p: '¿Qué pasa si se rompe mi computadora?', r: 'Con la nube activada, entrás desde otro equipo con tu usuario y seguís trabajando con los datos que ya se habían sincronizado. Además se hace una copia automática todos los días.' },
   { p: '¿Tiene notificaciones push?', r: 'Sí, para gastronomía, heladería y cafetería: el cliente recibe un aviso en el celular cuando su pedido está listo. En los demás rubros los avisos llegan por WhatsApp.' },
   { p: '¿Puedo ver el sistema antes de contratarlo?', r: 'Sí. Entrá a la demo de tu rubro desde esta web y recorrela con datos de ejemplo, sin registrarte. Si te sirve, escribinos por WhatsApp y armamos el tuyo con tus productos.' },
   { p: '¿Cómo se paga?', r: 'Elegís tu plan y el período (mensual, trimestral, semestral, anual o por 2 años) y lo pagás por transferencia. No hay cobros ni renovaciones automáticas: seguís solo si renovás tu plan, y tus datos siempre son tuyos.' },
