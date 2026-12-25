@@ -28,7 +28,8 @@ const migracion = () =>
   '<section class="blk mig" id="migracion"><div class="w"><div class="mig-c">' +
   '<div class="mig-t"><span class="eyb">Migración gratis y segura</span><h2>Pasate del sistema viejo al nuevo <em>sin costo y sin perder nada</em>.</h2>' +
   '<p class="v-lead">Traemos tus productos, precios, clientes, proveedores y saldos desde Excel, una planilla u otro sistema. Antes de tocar nada hacemos un respaldo, y seguís vendiendo mientras tanto.</p>' +
-  `<a class="v-btn p" href="${WA_MIGRA}" target="_blank" rel="noopener noreferrer">Quiero migrar gratis</a></div>` +
+  `<a class="v-btn p" href="${WA_MIGRA}" target="_blank" rel="noopener noreferrer">Quiero migrar gratis</a>` +
+  '<p class="mig-n"><b>Y tu sistema no se corta.</b> Si un mes te atrasás con el pago, te avisamos y seguís vendiendo igual, con todos tus datos.</p></div>' +
   '<ol class="mig-p">' +
   [['Respaldo primero', 'Guardamos una copia de tus datos actuales antes de empezar.'],
    ['Pasamos todo', 'Productos y precios, clientes con su saldo, proveedores y stock.'],

@@ -39,7 +39,7 @@ export default function Legal() {
           <h3>4. Suscripción, precios y facturación</h3>
           <p>El sistema se contrata por suscripción mensual o anual. El plan depende de la cantidad de módulos extra que sumes al sistema base. Los precios están en pesos argentinos con el importe final, pueden actualizarse y te avisamos antes de que un cambio se aplique a tu plan. No hay cobros ni renovaciones automáticas. Emitimos factura por cada pago, conforme a la normativa de ARCA.</p>
           <h3>5. Falta de pago</h3>
-          <p>Si un período no se paga, te avisamos dentro del sistema y por WhatsApp para regularizarlo. Tus datos siguen siendo tuyos y te ayudamos a exportarlos si decidís no continuar.</p>
+          <p>Si un período no se paga, el sistema sigue funcionando y te avisamos dentro del sistema y por WhatsApp para regularizarlo. Tus datos siguen siendo tuyos y te ayudamos a exportarlos si decidís no continuar.</p>
           <h3>6. Arrepentimiento y baja</h3>
           <p>Si contratás a distancia como consumidor, podés revocar la contratación dentro de los 10 días corridos desde que contrataste, sin costo y sin explicar motivos (art. 34 de la Ley 24.240 y art. 1110 del Código Civil y Comercial), con el <a href="#arrepentimiento">Botón de arrepentimiento</a>. También podés pedir la baja de la suscripción en cualquier momento con el <a href="#baja">Botón de baja</a>, por el mismo medio por el que contrataste. Te confirmamos la recepción por el mismo canal y, si corresponde, devolvemos lo pagado por el mismo medio de pago.</p>
           <h3>7. Garantía y responsabilidad</h3>

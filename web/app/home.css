@@ -507,6 +507,8 @@ main#main~.pie .micro{color:#a0a3ad}
 .v3 .mig-c{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,52px)}
 .v3 .mig-t h2{font-size:clamp(1.8rem,3.4vw,2.8rem)}
 .v3 .mig-t .v-lead{margin:18px 0 26px}
+.v3 .mig-n{margin-top:22px;padding:14px 18px;border-left:4px solid var(--or);border-radius:0 14px 14px 0;background:var(--bg);color:var(--mut);font-size:.98rem;line-height:1.5}
+.v3 .mig-n b{color:var(--ink,#141210)}
 .v3 .mig-p{list-style:none;padding:0;display:grid;gap:14px}
 .v3 .mig-p li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--bg)}
 .v3 .mig-p li>span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--or);color:#1a0d00;font-weight:800}
