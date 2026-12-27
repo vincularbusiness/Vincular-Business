@@ -581,3 +581,28 @@ main#main~.pie .micro{color:#a0a3ad}
 .v3 .faq .faq-t>summary .v-btn::after{content:"+";margin-left:10px;font-size:1.25em;line-height:1}
 .v3 .faq .faq-t[open]>summary .v-btn::after{content:"−"}
 .v3 .faq .faq-t[open]>.faq-l{margin-top:24px}
+
+/* ===== 2026-12-27 · Demos: tarjetas apiladas (pase fluido) y app del gimnasio nítida ===== */
+.v3 .dsl{overflow:hidden;scroll-snap-type:none;touch-action:pan-y}
+.v3 .dtr{display:grid;grid-template-columns:minmax(0,1fr)}
+.v3 .ds{grid-area:1/1;visibility:hidden;backface-visibility:hidden}
+.v3 .ds.on{visibility:visible}
+.v3 .ds .di>img{-webkit-mask-image:none;mask-image:none}
+.v3 .ds .di::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 72%,var(--bg) 99%)}
+.v3 .ds.gim .di{background:var(--bg)}
+.v3 .ds.gim .di>img{width:calc(100% - 366px);-webkit-mask-image:none;mask-image:none}
+.v3 .ds.gim .di::after{right:365px;background:linear-gradient(90deg,transparent 66%,var(--bg) 97%)}
+.v3 .ds.gim .gphs{top:0;bottom:0;right:6px;transform:none;align-items:center;gap:14px;z-index:1}
+.v3 .ds.gim .gphs .ph{width:170px;aspect-ratio:auto;padding:4px;border-radius:24px}
+.v3 .ds.gim .gphs .ph:nth-child(2){translate:none;margin-top:28px}
+.v3 .ds.gim .gphs img{height:auto;aspect-ratio:1/2;border-radius:20px}
+@media(min-width:861px) and (max-width:1120px){.v3 .ds.gim .gphs .ph{width:136px}.v3 .ds.gim .di>img{width:calc(100% - 298px)}.v3 .ds.gim .di::after{right:297px}}
+@media(max-width:860px){
+  .v3 .ds .di::after{background:linear-gradient(transparent 68%,var(--bg) 99%)}
+  .v3 .ds.gim .di{aspect-ratio:auto;padding:20px 0 14px}
+  .v3 .ds.gim .di>img,.v3 .ds.gim .di::after{display:none}
+  .v3 .ds.gim .gphs{position:static;justify-content:center;gap:12px}
+  .v3 .ds.gim .gphs .ph{width:142px;border-radius:19px;padding:3px}
+  .v3 .ds.gim .gphs img{border-radius:16px}
+  .v3 .ds.gim .gphs .ph:nth-child(2){margin-top:18px}
+}

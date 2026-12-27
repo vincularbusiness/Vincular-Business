@@ -81,13 +81,35 @@ pr(0);
 const dtr=$('dtr'),dnav=$('dnav'),dsl=$('dsl'),DS=[...dtr.children];let di=0,dT,dHover=false;
 DS.forEach((s,k)=>{const b=document.createElement('button');b.textContent=s.querySelector('b').textContent.split(',')[0];b.onclick=()=>{dgo(k);dRe()};dnav.appendChild(b)});
 function dmark(){[...dnav.children].forEach((b,j)=>b.classList.toggle('on',j===di))}
-function dgo(k){di=(k+DS.length)%DS.length;dsl.scrollTo({left:di*dsl.clientWidth,behavior:'smooth'});dmark()}
-let dsc;dsl.addEventListener('scroll',()=>{const n=Math.round(dsl.scrollLeft/dsl.clientWidth);if(n!==di){di=n;dmark()}clearTimeout(dsc);dsc=setTimeout(dRe,4000)},{passive:true});
-function dRe(){clearInterval(dT);dT=setInterval(()=>{if(!dHover&&!document.hidden)dgo(di+1)},5500)}
+/* Pase de tarjetas: están apiladas y sólo se mueven la que sale y la que entra (sin scroll). La que entra espera a tener sus imágenes listas. */
+const dQuieto=matchMedia('(prefers-reduced-motion:reduce)').matches;let dBusy=false,dPend=null,dVis=false,dX0=0,dY0=0,dDx=0,dDrag=0,dNoClick=false;
+const dMod=k=>(k+DS.length)%DS.length;
+const dListas=s=>Promise.race([Promise.all([...s.querySelectorAll('img')].map(i=>{i.loading='eager';return i.decode().catch(()=>{})})),new Promise(r=>setTimeout(r,1200))]);
+const dPos=(s,x)=>{s.style.transform=x?`translate3d(${x}px,0,0)`:''};
+function dgo(k,dir,desde){k=dMod(k);if(dBusy){dPend=k;return}
+ const a=DS[di],b=DS[k];if(a===b){dmark();return}
+ dir=dir||(k===dMod(di+1)?1:k===dMod(di-1)?-1:k>di?1:-1);desde=desde||0;dBusy=true;di=k;dmark();
+ const fin=()=>{a.classList.remove('on');b.classList.add('on');dPos(a,0);dPos(b,0);dBusy=false;if(dPend!==null){const q=dPend;dPend=null;dgo(q)}};
+ dListas(b).then(()=>{if(dQuieto||!b.animate)return fin();
+  const w=dsl.clientWidth,o={duration:460,easing:'cubic-bezier(.22,.7,.25,1)',fill:'both'};b.classList.add('on');
+  const A=a.animate([{transform:`translate3d(${desde}px,0,0)`},{transform:`translate3d(${-dir*w}px,0,0)`}],o),B=b.animate([{transform:`translate3d(${dir*w+desde}px,0,0)`},{transform:'translate3d(0,0,0)'}],o);
+  let ya=false;const T=()=>{if(ya)return;ya=true;fin();A.cancel();B.cancel()};B.onfinish=T;setTimeout(T,700)})}
+function dRe(){clearInterval(dT);if(dQuieto)return;dT=setInterval(()=>{if(dVis&&!dHover&&!dDrag&&!document.hidden&&!vis2)dgo(di+1,1)},5500)}
 dsl.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dHover=true});dsl.addEventListener('pointerleave',()=>dHover=false);
-dgo(0);dRe();
+/* con el dedo: la tarjeta acompaña y al soltar pasa o vuelve */
+dsl.addEventListener('touchstart',e=>{if(dBusy||e.touches.length>1)return;dX0=e.touches[0].clientX;dY0=e.touches[0].clientY;dDx=0;dDrag=1;dNoClick=false},{passive:true});
+dsl.addEventListener('touchmove',e=>{if(!dDrag||dBusy)return;const x=e.touches[0].clientX-dX0,y=e.touches[0].clientY-dY0;
+ if(dDrag===1){if(Math.abs(x)<8&&Math.abs(y)<8)return;if(Math.abs(y)>Math.abs(x)){dDrag=0;return}dDrag=2}
+ dDx=x;const w=dsl.clientWidth,v=DS[dMod(di+(x<0?1:-1))];DS.forEach((s,j)=>{if(j!==di&&s!==v){s.classList.remove('on');dPos(s,0)}});v.classList.add('on');dPos(DS[di],x);dPos(v,x+(x<0?w:-w))},{passive:true});
+const dSoltar=()=>{if(dDrag!==2){dDrag=0;return}dDrag=0;dNoClick=true;setTimeout(()=>{dNoClick=false},350);const x=dDx,a=DS[di];
+ if(Math.abs(x)>Math.min(70,dsl.clientWidth*.18)){dgo(di+(x<0?1:-1),x<0?1:-1,x)}else{DS.forEach((s,j)=>{dPos(s,0);if(j!==di)s.classList.remove('on')});if(a.animate&&!dQuieto)a.animate([{transform:`translate3d(${x}px,0,0)`},{transform:'none'}],{duration:220,easing:'ease-out'})}dRe()};
+dsl.addEventListener('touchend',dSoltar);dsl.addEventListener('touchcancel',dSoltar);
+dsl.addEventListener('click',e=>{if(dNoClick){e.preventDefault();e.stopPropagation()}},true);
+/* las capturas se descargan y preparan antes de llegar a la sección */
+{const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){o.disconnect();DS.reduce((p,s)=>p.then(()=>dListas(s)),Promise.resolve())}},{rootMargin:'900px 0px'});o.observe(dsl);new IntersectionObserver(([e])=>{dVis=e.isIntersecting},{threshold:.25}).observe(dsl)}
+let vis2=null;DS[0].classList.add('on');dmark();dRe();
 /* ===== VISOR DE DEMOS: se abren dentro de la web y se cierran para seguir ===== */
-let vis2=null;const WAN='5493874484132';
+const WAN='5493874484132';
 function cerrarVisor(){if(!vis2)return;vis2.remove();vis2=null;document.documentElement.style.overflow='';clearInterval(dT);dRe()}
 function abrirVisor(url,nombre){cerrarVisor();clearInterval(dT);
  const msg=encodeURIComponent('Hola! Probé la demo de '+nombre+' y quiero el sistema para mi negocio.');
