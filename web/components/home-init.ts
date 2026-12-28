@@ -114,7 +114,10 @@ function cerrarVisor(){if(!vis2)return;vis2.remove();vis2=null;document.document
 function abrirVisor(url,nombre){cerrarVisor();clearInterval(dT);
  const msg=encodeURIComponent('Hola! Probé la demo de '+nombre+' y quiero el sistema para mi negocio.');
  const v=document.createElement('div');v.className='vvisor';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label','Demo: '+nombre);
- v.innerHTML=`<div class="vv-bar"><div class="vv-t"><b>Demo · ${nombre}</b><span>Datos de ejemplo: tocá todo, nada es real.</span></div><a class="vv-cta" href="https://wa.me/${WAN}?text=${msg}" target="_blank" rel="noopener">Quiero este sistema</a><button type="button" class="vv-x" aria-label="Cerrar la demo y volver a la web">Cerrar ✕</button></div><div class="vv-frame"><iframe src="${url}" title="Demo ${nombre}" allow="clipboard-write; fullscreen"></iframe></div>`;
+ v.innerHTML=`<div class="vv-bar"><div class="vv-t"><b>Demo · ${nombre}</b><span>Datos de ejemplo: tocá todo, nada es real.</span></div><a class="vv-cta" href="https://wa.me/${WAN}?text=${msg}" target="_blank" rel="noopener">Quiero este sistema</a><button type="button" class="vv-x" aria-label="Cerrar la demo y volver a la web">Cerrar ✕</button></div><div class="vv-frame"><div class="vv-carga" role="status"><i></i><b>Abriendo la demo…</b><span>La primera vez puede tardar unos segundos, según tu internet.</span></div><iframe src="${url}" title="Demo ${nombre}" allow="clipboard-write; fullscreen"></iframe></div>`;
+ /* mientras baja la demo se avisa (con 4G puede tardar): se saca cuando terminó de cargar */
+ const fr=v.querySelector('iframe'),cg=v.querySelector('.vv-carga'),sp=cg.querySelector('span');const t1=setTimeout(()=>{sp.textContent='Tu conexión está lenta: sigue bajando, no la cierres.'},12000);
+ fr.addEventListener('load',()=>{clearTimeout(t1);setTimeout(()=>cg.remove(),500)});
  document.body.appendChild(v);vis2=v;document.documentElement.style.overflow='hidden';
  v.querySelector('.vv-x').addEventListener('click',cerrarVisor);v.querySelector('.vv-x').focus()}
 const onKey=e=>{if(e.key==='Escape')cerrarVisor()};document.addEventListener('keydown',onKey);
