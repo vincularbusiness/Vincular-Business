@@ -92,7 +92,7 @@ const TODAS_DEMOS: Demo[] = [
     puntos: ['Turnos online, señas y recordatorio por WhatsApp', 'Fichas, consentimiento firmado y paquetes de sesiones', 'Insumos por servicio y comisión por profesional'],
     repo: 'VB-Demo-Salud.Estetica', estado: 'lista', acceso: 'Usuario Administrador · PIN 1111', destacado: 'Firma en pantalla, señas y ficha según tu rubro' },
   { id: 'medicina', nombre: 'Medicina: consultorios y odontología', modelo: 'Atendés pacientes con turnos, historia clínica y obras sociales',
-    ejemplos: 'Consultorio, odontología, centro multiprofesional, kinesiología y nutrición',
+    ejemplos: 'Consultorio, odontología, centro multiprofesional, kinesiología y psicología',
     puntos: ['Agenda por profesional y sala de espera en vivo', 'Historia clínica, odontograma y presupuestos', 'Coberturas, copagos y liquidación de profesionales'],
     repo: 'VB-Demo.Medicina', estado: 'lista', acceso: 'Usuario ADMIN · PIN 1234', destacado: 'Consultorio, odontología o multiprofesional' },
   { id: 'contable', oculta: true, nombre: 'Estudios contables', modelo: 'Llevás la cartera de clientes con sus impuestos, vencimientos y datos de ARCA',
