@@ -112,22 +112,22 @@ const TODAS_DEMOS: Demo[] = [
     puntos: ['Calculadora de materiales: pisos, hormigón, paredes y pintura', 'Acopios, entregas y fletes', 'Stock por depósito y patio, y cuenta de constructores'],
     repo: 'VB-Demo.Corralon', estado: 'lista', acceso: 'Usuario ADMIN · PIN 1234', destacado: 'Calculadora de materiales y acopios' },
 ];
-// Capturas de las demos con la estética nueva (2026-12-06): web/public/demos/<id>.webp
+// Capturas de las demos con la estética nueva (2026-12-28, tools/videos/capturas-web.py de AlmacenRAVE): web/public/demos/<id>.webp
 const CAPTURAS = new Set(["cafeteria", "medicina", "corralon", "bazar", "camping", "carniceria", "centro-salud", "contable", "distribuidora", "estacionamiento", "gastronomia", "gimclub", "mayorista", "moda", "mostrador", "ong-cannabis", "opticas", "salud-estetica", "servicio-tecnico", "taller"]);
-export const DEMOS = TODAS_DEMOS.filter((d) => !d.oculta).map((d) => (CAPTURAS.has(d.id) ? { ...d, img: `/demos/${d.id}.webp${d.id==='ong-cannabis'?'?v=2':''}` } : d));
+export const DEMOS = TODAS_DEMOS.filter((d) => !d.oculta).map((d) => (CAPTURAS.has(d.id) ? { ...d, img: `/demos/${d.id}.webp?v=3` } : d));
 
 
 // ---------- Para vender más (portada) ----------
 export const CRECER = [
   { i: 'receipt', t: 'Vendé más en el mostrador', d: 'Cobro rápido con lector y balanza, combos y alertas de stock.' },
   { i: 'globe', t: 'Vendé por la web', d: 'Tu tienda online con el mismo stock del local, con retiro o envío.' },
-  { i: 'heart', t: 'Fidelizá a tus clientes', d: 'Club con puntos, cupones y gift cards para que vuelvan.' },
+  { i: 'heart', t: 'Fidelizá a tus clientes', d: 'Club con sellos, cashback, cupones y gift cards para que vuelvan.' },
   { i: 'users', t: 'Atraé clientes nuevos', d: 'QR, cupones de bienvenida y promos por WhatsApp.' },
 ];
 
 // ---------- Adicionales (se cotizan en la reunión; no tienen precio publicado) ----------
 export const ADICIONALES = [
-  { id: 'nfc', icono: 'wifi', nombre: 'Combo NFC', detalle: 'Tarjetas y llaveros NFC con tu marca, lector en el mostrador y sello con el celular del cliente. Tus clientes apoyan la tarjeta y suman puntos al instante.', incluye: 'Lector, tarjetas o llaveros, instalación y capacitación' },
+  { id: 'nfc', icono: 'wifi', nombre: 'Combo NFC', detalle: 'Tarjetas y llaveros NFC con tu marca, lector en el mostrador y sello con el celular del cliente. Tus clientes apoyan la tarjeta y suman sellos al instante.', incluye: 'Lector, tarjetas o llaveros, instalación y capacitación' },
   { id: 'ia', icono: 'spark', nombre: 'Asistente de voz e IA', detalle: 'Le pedís al sistema por voz o por escrito y lee las facturas de tus proveedores con IA.', incluye: 'Incluido en el plan Total' },
   { id: 'portero', icono: 'shield', nombre: 'Portero y seguridad', detalle: 'Control de quién entra y sale, alarmas y avisos al celular del dueño.', incluye: 'Opcional para cualquier plan' },
 ];
@@ -205,7 +205,7 @@ export const CONTINUIDAD_NOTA = 'Sin internet el sistema no puede confirmar con 
 
 // ---------- NFC (extra que se suma a cualquier plan) ----------
 export const NFC_USOS = [
-  { i: 'heart', t: 'Puntos y sellos al instante', d: 'Tu cliente apoya la tarjeta o el celular en el mostrador y suma. Sin app, sin escribir el DNI.' },
+  { i: 'heart', t: 'Sellos al instante', d: 'Tu cliente apoya la tarjeta o el celular en el mostrador y suma. Sin app, sin escribir el DNI.' },
   { i: 'users', t: 'Ingreso de socios', d: 'Llaveros para gimnasios, clubes y academias: apoyan y entran, con la cuota al día a la vista.' },
   { i: 'clock', t: 'Fichaje del equipo', d: 'Tu personal ficha con su tarjeta, y quedan las horas listas para la liquidación.' },
   { i: 'phone', t: 'Tu tarjeta digital', d: 'Una tarjeta con tu marca que abre tu WhatsApp o tu catálogo con un toque.' },
@@ -269,7 +269,7 @@ export const VISTAS: Vista[] = [
   { id: 'vender', t: 'Vender y facturar en segundos', i: 'receipt', d: 'Lector, balanza y factura ARCA en la misma caja.', items: ['Balanzas y lectores conectados', 'Combos y precio por cantidad', 'Cobro mixto y ticket al instante'] },
   { id: 'continuidad', t: 'Sin luz y sin internet, igual vendés', i: 'wifi', d: 'Seguís cobrando y todo se sincroniza solo.', items: ['Cobro desde el celular', 'Transferencias con su comprobante', 'Cierre de caja siempre al día'] },
   { id: 'online', t: 'Tu tienda online, con el mismo stock', i: 'globe', d: 'Vendés por la web y el pedido entra al sistema.', items: ['Mercado Pago y transferencia', 'Retiro o envío por código postal', 'Stock único: local y web'] },
-  { id: 'clientes', t: 'Clientes que vuelven', i: 'heart', d: 'Club, puntos y atención por WhatsApp.', items: ['Sellos y cupones', 'Calculador de eventos: cuánto llevar para cada fiesta', 'Atención al cliente en un solo lugar'] },
+  { id: 'clientes', t: 'Clientes que vuelven', i: 'heart', d: 'Club, cashback y atención por WhatsApp.', items: ['Sellos y cupones', 'Calculador de eventos: cuánto llevar para cada fiesta', 'Atención al cliente en un solo lugar'] },
   { id: 'resumen', t: 'Tu negocio a la vista', i: 'spark', d: 'Resumen del día, ganancia y alertas.', items: ['Ventas y ganancia al instante', 'Caja cerrada sin diferencias', 'Stock que se acaba y vencimientos'] },
 ];
 
@@ -354,7 +354,7 @@ export const PREGUNTAS = [
   { p: '¿Emite factura electrónica?', r: 'Sí. Factura electrónica con ARCA desde el mismo cobro, con tu certificado. Te ayudamos a dar de alta el punto de venta.' },
   { p: '¿Funciona si se corta la luz?', r: 'Si se corta la luz en la computadora, seguís cobrando desde el celular, con su propia batería. Tus datos están en el equipo y se sincronizan con la nube cuando todo vuelve.' },
   { p: '¿Puedo cobrar por transferencia o QR sin internet?', r: 'Sí. Podés registrar el cobro con su comprobante (banco, alias y número de operación) y la venta queda guardada en el equipo. Sin internet el sistema no puede confirmar con el banco que la plata entró: queda registrada como declarada y la controlás al cerrar la caja. Al volver la conexión todo se sincroniza solo.' },
-  { p: '¿Qué es el NFC y se paga aparte?', r: 'Son tarjetas y llaveros con chip: tus clientes suman puntos apoyando el celular o la tarjeta, tu equipo ficha, y los socios entran. Es un extra que se suma a cualquier plan; lo cotizamos juntos en la reunión.' },
+  { p: '¿Qué es el NFC y se paga aparte?', r: 'Son tarjetas y llaveros con chip: tus clientes suman sellos apoyando el celular o la tarjeta, tu equipo ficha, y los socios entran. Es un extra que se suma a cualquier plan; lo cotizamos juntos en la reunión.' },
   { p: '¿Funciona si se corta internet?', r: 'Sí. Seguís vendiendo, cobrando y cerrando la caja. Cuando vuelve la conexión, todo se sincroniza solo con la nube.' },
   { p: '¿Lo puedo usar desde el celular?', r: 'Sí. Se instala como una app en la computadora, la tablet y el celular, sin descargar nada de una tienda.' },
   { p: '¿Pueden adaptarlo a mi negocio?', r: 'Sí. Somos un equipo de Salta: configuramos el sistema con tu forma de trabajar y, si te falta algo, lo desarrollamos a medida.' },

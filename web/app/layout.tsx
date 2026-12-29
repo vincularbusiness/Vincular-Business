@@ -3,7 +3,7 @@ import { SITIO } from '@/lib/sitio';
 import './globals.css';
 
 const descripcion =
-  'El sistema para que tu comercio venda más: tienda online conectada al stock, Club de clientes con puntos y promociones, caja, stock y factura electrónica ARCA. Funciona sin internet. Entrá a la demo de tu rubro.';
+  'El sistema para que tu comercio venda más: tienda online conectada al stock, Club de clientes con sellos, cashback y promociones, caja, stock y factura electrónica ARCA. Funciona sin internet. Entrá a la demo de tu rubro.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITIO),
