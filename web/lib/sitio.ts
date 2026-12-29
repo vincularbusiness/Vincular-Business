@@ -107,8 +107,8 @@ const TODAS_DEMOS: Demo[] = [
     ejemplos: 'Playa de estacionamiento, garaje, cocheras mensuales, estacionamiento de hotel',
     puntos: ['Mapa de la playa con ingreso por patente y ticket con QR', 'Tarifa por hora, día, nocturna y mensuales con control de morosos', 'Cuentas de hoteles, lavadero y taller subalquilados, y caja con cierre ciego'],
     repo: 'SVB-Demo.Estacionamiento', estado: 'lista', url: '/d/SVB-Demo.Estacionamiento/', acceso: 'Abre directo, con datos de ejemplo', destacado: 'Mapa de cocheras en vivo y cobro de salida en segundos' },
-  { id: 'corralon', nombre: 'Corralones y materiales', modelo: 'Vendés materiales al público y a constructores, con acopio y entrega',
-    ejemplos: 'Corralón, materiales de construcción, sanitarios, pinturería y ferretería industrial',
+  { id: 'corralon', nombre: 'Corralones y ferreterías', modelo: 'Vendés materiales y ferretería al público y a constructores, con acopio y entrega',
+    ejemplos: 'Corralón, ferretería, materiales de construcción, sanitarios, pinturería y ferretería industrial',
     puntos: ['Calculadora de materiales: pisos, hormigón, paredes y pintura', 'Acopios, entregas y fletes', 'Stock por depósito y patio, y cuenta de constructores'],
     repo: 'VB-Demo.Corralon', estado: 'lista', acceso: 'Usuario ADMIN · PIN 1234', destacado: 'Calculadora de materiales y acopios' },
 ];
