@@ -137,21 +137,20 @@ export const BASE = [
   'Vender: punto de venta minorista y mayorista, lector y balanza',
   'Caja: apertura, cierres X y Z, arqueo y varias cajas',
   'Stock e inventario, compras y proveedores',
-  'Clientes, fiado y cuenta corriente',
+  'Clientes, sellos y cupones, fiado y cuenta corriente',
   'Factura electrónica ARCA',
-  'Precios, etiquetas y toma de inventario con el celular',
-  'Resumen del día y reportes',
+  'Precios, etiquetas y varios códigos por producto',
+  'Resumen del día, informes de ventas y calendario',
   'Usuarios, permisos por rol y auditoría',
 ];
 
 export type Paquete = { id: string; nombre: string; detalle: string; icono: string };
 export const PAQUETES: Paquete[] = [
-  { id: 'ventas', nombre: 'Ventas y fidelización', icono: 'heart', detalle: 'Club de clientes, cupones, monedero y gift cards, atención por WhatsApp e Instagram, pipeline de ventas y avisos al celular.' },
+  { id: 'ventas', nombre: 'Ventas y fidelización', icono: 'heart', detalle: 'Club completo (niveles, cashback, ruleta, monedero y gift cards), sorteos, atención por WhatsApp e Instagram, pipeline de ventas y avisos al celular.' },
   { id: 'equipo', nombre: 'Equipo y RR. HH.', icono: 'users', detalle: 'Fichaje con NFC, horarios, tareas, organigrama, legajos, vales y seguridad del local.' },
-  { id: 'logistica', nombre: 'Logística avanzada', icono: 'truck', detalle: 'Reparto y hoja de ruta, preventa con GPS, pedidos y remitos, depósitos y transferencias.' },
+  { id: 'logistica', nombre: 'Logística avanzada', icono: 'truck', detalle: 'Reparto y hoja de ruta, preventa con GPS, pedidos y remitos con CAI, depósitos y transferencias.' },
   { id: 'digital', nombre: 'Canal digital', icono: 'globe', detalle: 'Menú y tienda online, pedidos por WhatsApp, Tiendanube, PedidosYa y API.' },
-  { id: 'inteligente', nombre: 'Centro inteligente', icono: 'spark', detalle: 'Asistentes con IA, análisis del negocio, finanzas y contabilidad de gestión.' },
-  { id: 'rubro', nombre: 'Paquete de tu rubro', icono: 'grid', detalle: 'Gastronomía (mesas y comandas), turnos (estética, barberías y tatuajes), salud (consultorios y clínicas), taller integral (órdenes de trabajo) o socios (gimnasios, academias y box).' },
+  { id: 'rubro', nombre: 'Paquete de tu rubro', icono: 'grid', detalle: 'Gastronomía (mesas, comandas, dividir la cuenta y cuenta por QR), turnos (estética, barberías y tatuajes), salud (consultorios y clínicas), taller integral (órdenes de trabajo) o socios (gimnasios, academias y box).' },
 ];
 
 // ---------- Planes: suben por cantidad de módulos extra ----------
@@ -214,9 +213,9 @@ export const NFC_INCLUYE = 'Lector, tarjetas o llaveros con tu marca y la config
 
 // ---------- Qué suma cada plan (escalera) ----------
 export const ESCALERA = [
-  { id: 'base', n: 'Base', lema: 'Ordená tu negocio', suma: 'Incluye', items: ['Punto de venta, lector y balanza', 'Caja, stock, compras y proveedores', 'Clientes, fiado y factura ARCA', 'Funciona sin internet y sin luz', 'Usuarios con permisos y auditoría'] },
-  { id: 'crecer', n: 'Crecer', lema: 'Sumá un canal', suma: 'Todo Base, y además', items: ['1 módulo a elección', 'Club y cupones, equipo, logística, tienda online o paquete de tu rubro'] },
-  { id: 'pro', n: 'Pro', lema: 'Manejalo con datos', suma: 'Todo Base, y además', items: ['3 módulos a elección', 'Launch Pad y centro inteligente', 'Finanzas: resultados, flujo y gastos', 'Cartelera TV y estudio de diseño', 'Sistema personalizado de tu rubro'], destacado: true },
+  { id: 'base', n: 'Base', lema: 'Ordená tu negocio', suma: 'Incluye', items: ['Punto de venta, lector y balanza', 'Caja y su control, stock, compras y proveedores', 'Clientes, sellos y cupones, fiado y factura ARCA', 'Informes de ventas y calendario', 'Funciona sin internet y sin luz', 'Usuarios con permisos y auditoría'] },
+  { id: 'crecer', n: 'Crecer', lema: 'Sumá un canal', suma: 'Todo Base, y además', items: ['1 módulo a elección: Club completo, equipo, logística, tienda online o paquete de tu rubro', 'Listas de precios y costos en dólares', 'Producción con receta', 'Toma de inventario con el celular'] },
+  { id: 'pro', n: 'Pro', lema: 'Manejalo con datos', suma: 'Todo Crecer, y además', items: ['3 módulos a elección en total', 'Finanzas y cartera de cheques', 'Turnos automáticos por WhatsApp', 'Cartelera TV y estudio de diseño', 'Sistema personalizado de tu rubro'], destacado: true },
   { id: 'total', n: 'Total', lema: 'Todo el sistema', suma: 'Todo Pro, y además', items: ['Todos los módulos', 'Asistente con IA por voz y escrito', 'Lee facturas de proveedores con IA', 'Contabilidad completa y bots', 'Prioridad en soporte'] },
 ];
 
@@ -229,25 +228,31 @@ export const MATRIZ: GrupoMatriz[] = [
     { f: 'Vender: punto de venta, lector y balanza', v: [true, true, true, true] },
     { f: 'Caja: apertura, cierres X y Z y arqueo', v: [true, true, true, true] },
     { f: 'Stock, compras y proveedores', v: [true, true, true, true] },
-    { f: 'Clientes, fiado y cuenta corriente', v: [true, true, true, true] },
-    { f: 'Factura electrónica ARCA', v: [true, true, true, true] },
-    { f: 'Precios, etiquetas y toma de inventario con el celular', v: [true, true, true, true] },
+    { f: 'Clientes, sellos y cupones, fiado y cuenta corriente', v: [true, true, true, true] },
+    { f: 'Factura electrónica ARCA, nota de crédito parcial y datos del cliente por CUIT', v: [true, true, true, true] },
+    { f: 'Precios, etiquetas, varios códigos por producto y descuento por renglón', v: [true, true, true, true] },
+    { f: 'Control de caja, informes de ventas y calendario', v: [true, true, true, true] },
     { f: 'Funciona sin internet y sin luz (desde el celular)', v: [true, true, true, true] },
     { f: 'Usuarios con permisos por rol y auditoría', v: [true, true, true, true] },
   ] },
+  { g: 'Desde Crecer', filas: [
+    { f: 'Listas de precios por grupo de clientes', v: [false, true, true, true] },
+    { f: 'Costos en dólares', v: [false, true, true, true] },
+    { f: 'Producción con receta', v: [false, true, true, true] },
+    { f: 'Toma de inventario con el celular y etiquetas directo a Zebra', v: [false, true, true, true] },
+  ] },
   { g: 'Módulos extra', nota: 'Crecer suma 1 módulo a elección, Pro suma 3 y Total los incluye todos.', filas: [
-    { f: 'Ventas y fidelización: Club, cupones, monedero y atención al cliente', v: [false, 'A elección', 'A elección', true] },
+    { f: 'Ventas y fidelización: Club completo (niveles, cashback, ruleta y monedero), sorteos y atención al cliente', v: [false, 'A elección', 'A elección', true] },
     { f: 'Equipo y RR. HH.: horarios, tareas, legajos y fichaje', v: [false, 'A elección', 'A elección', true] },
-    { f: 'Logística: reparto, hoja de ruta, preventa y depósitos', v: [false, 'A elección', 'A elección', true] },
+    { f: 'Logística: reparto, hoja de ruta, preventa, remito con CAI y depósitos', v: [false, 'A elección', 'A elección', true] },
     { f: 'Canal digital: tienda online, menú QR y pedidos por WhatsApp', v: [false, 'A elección', 'A elección', true] },
     { f: 'Paquete de tu rubro: gastronomía, turnos, salud, taller o socios', v: [false, 'A elección', 'A elección', true] },
   ] },
   { g: 'Solo en Pro y Total', filas: [
-    { f: 'Launch Pad: accesos y tareas del día en una pantalla', v: [false, false, true, true] },
-    { f: 'Centro inteligente: análisis del negocio y alertas', v: [false, false, true, true] },
+    { f: 'Turnos automáticos por WhatsApp', v: [false, false, true, true] },
     { f: 'Estudio de diseño y Cartelera TV', v: [false, false, true, true] },
     { f: 'Notificaciones push al celular (solo gastronomía, heladería y cafetería)', v: [false, false, true, true] },
-    { f: 'Finanzas: resultados, flujo y gastos', v: [false, false, true, true] },
+    { f: 'Finanzas: resultados, flujo y gastos, con cartera de cheques', v: [false, false, true, true] },
     { f: 'Sistemas personalizados por rubro (taller, servicio técnico, óptica, contable, camping, estacionamiento, ONG)', v: [false, false, true, true] },
   ] },
   { g: 'Solo en Total', filas: [
@@ -350,7 +355,7 @@ export const PREGUNTAS = [
   { p: '¿Qué pasa si me atraso con un pago?', r: 'Tu sistema sigue funcionando: vendés, cobrás y ves tus datos como siempre. Te avisamos dentro del sistema y por WhatsApp para que lo pongas al día.' },
   { p: '¿Dónde veo mis pagos y pido soporte?', r: 'En el portal del cliente: ves tu contrato, tus pagos y el estado de tu servicio, y hablás directo con soporte. Tus datos además se respaldan en nuestra nube.' },
   { p: '¿Tienen descuento por recomendar?', r: 'Sí. Cada 3 negocios que nos recomiendes y activen su plan, tenés 10 % de descuento en tu próximo pago. Tu código de recomendación está en el portal del cliente.' },
-  { p: '¿Cómo funcionan los planes?', r: 'Todos incluyen el sistema base completo. El plan sube según cuántos módulos extra sumás: ninguno (Base), uno (Crecer), tres (Pro) o todos (Total). Podés cambiar de plan cuando quieras.' },
+  { p: '¿Cómo funcionan los planes?', r: 'Todos incluyen el sistema base completo. El plan sube según cuántos módulos extra sumás: ninguno (Base), uno (Crecer), tres (Pro) o todos (Total). Crecer y Pro además suman sus propias funciones, como listas de precios o finanzas. Podés cambiar de plan cuando quieras.' },
   { p: '¿Emite factura electrónica?', r: 'Sí. Factura electrónica con ARCA desde el mismo cobro, con tu certificado. Te ayudamos a dar de alta el punto de venta.' },
   { p: '¿Funciona si se corta la luz?', r: 'Si se corta la luz en la computadora, seguís cobrando desde el celular, con su propia batería. Tus datos están en el equipo y se sincronizan con la nube cuando todo vuelve.' },
   { p: '¿Puedo cobrar por transferencia o QR sin internet?', r: 'Sí. Podés registrar el cobro con su comprobante (banco, alias y número de operación) y la venta queda guardada en el equipo. Sin internet el sistema no puede confirmar con el banco que la plata entró: queda registrada como declarada y la controlás al cerrar la caja. Al volver la conexión todo se sincroniza solo.' },
