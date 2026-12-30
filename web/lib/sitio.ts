@@ -95,10 +95,10 @@ const TODAS_DEMOS: Demo[] = [
     ejemplos: 'Consultorio, odontología, centro multiprofesional, kinesiología y psicología',
     puntos: ['Agenda por profesional y sala de espera en vivo', 'Historia clínica, odontograma y presupuestos', 'Coberturas, copagos y liquidación de profesionales'],
     repo: 'VB-Demo.Medicina', estado: 'lista', acceso: 'Usuario ADMIN · PIN 1234', destacado: 'Consultorio, odontología o multiprofesional' },
-  { id: 'contable', oculta: true, nombre: 'Estudios contables', modelo: 'Llevás la cartera de clientes con sus impuestos, vencimientos y datos de ARCA',
+  { id: 'contable', nombre: 'Estudios contables', modelo: 'Llevás la cartera de clientes con sus impuestos, vencimientos y datos de ARCA',
     ejemplos: 'Estudio contable, contador independiente, asesor impositivo, estudio con inversiones',
     puntos: ['Ficha de cada cliente: comprobantes, IVA, Ingresos Brutos, Ganancias y Monotributo', 'Datos de ARCA de toda la cartera: deudas, Domicilio Fiscal Electrónico y Mis Comprobantes', 'Agenda de vencimientos por CUIT, recategorización y reportes con tu marca'],
-    repo: 'SVB-Demo.Contable', estado: 'lista', url: '/d/SVB-Demo.Contable/#acceso', acceso: 'Entrar como Administrador · después «Ver con datos de ejemplo» (6 clientes)', destacado: 'Nuevo: conexión real con ARCA y alerta de recategorización' },
+    repo: 'SVB-Demo.Contable', estado: 'lista', url: '/d/SVB-Demo.Contable/', acceso: 'Abre la web del estudio · equipo: «Entrar al sistema», Entrar como Administrador', destacado: 'Vencimientos por CUIT y alerta de recategorización' },
   { id: 'camping', nombre: 'Clubes de camping', modelo: 'Socios y visitantes que acampan, consumen y usan pileta y canchas',
     ejemplos: 'Camping, club de campo, complejo de cabañas, balneario, club con pileta y canchas',
     puntos: ['Mapa del predio con check-in y check-out por parcela', 'Bar y restaurante con consumos cargados a la parcela', 'Pileta, canchas con seña, subalquileres y caja con contabilidad'],
@@ -114,7 +114,7 @@ const TODAS_DEMOS: Demo[] = [
 ];
 // Capturas de las demos con la estética nueva (2026-12-28, tools/videos/capturas-web.py de AlmacenRAVE): web/public/demos/<id>.webp
 const CAPTURAS = new Set(["cafeteria", "medicina", "corralon", "bazar", "camping", "carniceria", "centro-salud", "contable", "distribuidora", "estacionamiento", "gastronomia", "gimclub", "mayorista", "moda", "mostrador", "ong-cannabis", "opticas", "salud-estetica", "servicio-tecnico", "taller"]);
-export const DEMOS = TODAS_DEMOS.filter((d) => !d.oculta).map((d) => (CAPTURAS.has(d.id) ? { ...d, img: `/demos/${d.id}.webp?v=3` } : d));
+export const DEMOS = TODAS_DEMOS.filter((d) => !d.oculta).map((d) => (CAPTURAS.has(d.id) ? { ...d, img: `/demos/${d.id}.webp?v=4` } : d));
 
 
 // ---------- Para vender más (portada) ----------
