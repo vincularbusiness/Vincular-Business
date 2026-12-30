@@ -52,9 +52,9 @@ async function main(){if(!(await fresh()))return login();
  <label>Actividad<select class="in" id="fa"><option value="">Toda</option><option value="1">Hoy</option><option value="7">Últimos 7 días</option><option value="30">Últimos 30 días</option><option value="in">Inactivos (+30 días o nunca)</option></select></label>
  <label>Aliados<select class="in" id="fp"><option value="">Todos</option><option value="1">Aceptó ofertas de aliados</option></select></label>
  <label>Buscar<input class="in" id="fq" placeholder="Nombre, correo, WhatsApp, negocio"></label>
- <button class="btn pr" id="csv">Exportar CSV / Excel</button></div></div>
+ <button class="btn" id="csv">Exportar uso interno</button><button class="btn pr" id="csa">Exportar para aliados</button></div><p style="margin:.8rem 0 0;color:var(--mu);font-size:13px">«Uso interno» no se comparte con nadie de afuera. «Para aliados» lleva sólo a quienes dieron permiso, con nombre, WhatsApp, correo y rubro. Si alguien retira el permiso, pedile al aliado que lo borre.</p></div>
  <div class="card wrap"><table><thead><tr><th>Nombre</th><th>WhatsApp</th><th>Email</th><th>Rubro</th><th>Negocio</th><th>Registro</th><th>Última sincronización</th><th>Aliados</th></tr></thead><tbody id="tb"><tr><td colspan="8">Cargando…</td></tr></tbody></table></div>`;
- ['fr','fd','fh','fa','fp'].forEach(i=>$('#'+i).onchange=draw);$('#fq').oninput=draw;$('#csv').onclick=csv;
+ ['fr','fd','fh','fa','fp'].forEach(i=>$('#'+i).onchange=draw);$('#fq').oninput=draw;$('#csv').onclick=()=>csv(0);$('#csa').onclick=()=>csv(1);
  try{ROWS=[];for(let o=0;;o+=1000){const r=await api('/rest/v1/free_users?select=*&order=created_at.desc&offset='+o+'&limit=1000');ROWS=ROWS.concat(r||[]);if(!r||r.length<1000)break;}}catch(e){$('#tb').innerHTML=`<tr><td colspan="8" class="err">${esc(e.message)}</td></tr>`;return;}
  draw();}
 function filt(){const r=$('#fr').value,d=$('#fd').value,h=$('#fh').value,a=$('#fa').value,pa=$('#fp').value,q=$('#fq').value.trim().toLowerCase(),N=Date.now();
@@ -65,10 +65,13 @@ function filt(){const r=$('#fr').value,d=$('#fd').value,h=$('#fh').value,a=$('#f
 function draw(){const L=filt(),N=Date.now(),w=L.filter(x=>x.last_sync_at&&N-Date.parse(x.last_sync_at)<=7*864e5).length;
  $('#kp').innerHTML=`<div><small>Cuentas (filtro)</small><b>${L.length}</b></div><div><small>Activas 7 días</small><b>${w}</b></div><div><small>Total registradas</small><b>${ROWS.length}</b></div><div><small>Aceptan aliados</small><b>${L.filter(x=>x.consent_partners).length}</b></div>`;
  $('#tb').innerHTML=L.length?L.map(x=>{const [t,c]=act(x.last_sync_at);return`<tr><td><b>${esc(x.full_name)}</b></td><td><a href="${waLink(x.whatsapp)}" target="_blank" rel="noopener">${esc(x.whatsapp)}</a></td><td>${esc(x.email)}</td><td>${esc(RUB[x.business_category]||x.business_category)}</td><td>${esc(x.business_name||'—')}</td><td>${d10(x.created_at)}</td><td>${dt(x.last_sync_at)} <span class="tag ${c}">${t}</span></td><td>${x.consent_partners?'Sí':'No'}</td></tr>`;}).join(''):'<tr><td colspan="8">Sin resultados.</td></tr>';}
-function csv(){const L=filt(),q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
- const lines=[['Nombre','WhatsApp','Enlace WhatsApp','Email','Rubro','Negocio','Fecha de Registro','Última Sincronización','Acepta aliados'].map(q).join(';')]
+async function csv(al){let L=filt();const q=v=>{v=String(v==null?'':v);if(/^[=+\-@\t]/.test(v)&&!/^\+\d+$/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"';};
+ if(al){/* el permiso se vuelve a leer en el momento: pudo retirarse después de abrir el panel */
+  let ok;try{if(!(await fresh()))return login('Sesión vencida. Ingresá de nuevo.');ok=new Set();for(let o=0;;o+=1000){const r=await api('/rest/v1/free_users?select=id&consent_partners=is.true&consent_terms=is.true&order=id&offset='+o+'&limit=1000');(r||[]).forEach(x=>ok.add(x.id));if(!r||r.length<1000)break;}}catch(e){return alert('No se pudo comprobar el permiso: '+e.message+'. No se exportó nada.');}
+  ROWS.forEach(x=>{x.consent_partners=ok.has(x.id);});draw();L=L.filter(x=>ok.has(x.id));if(!L.length)return alert('Con estos filtros nadie dio permiso para compartir sus datos. No se exportó nada.');}
+ const lines=al?[['Nombre','WhatsApp','Email','Rubro','Permiso dado el'].map(q).join(';')].concat(L.map(x=>[x.full_name,x.whatsapp,x.email,RUB[x.business_category]||x.business_category,d10(x.consent_at)].map(q).join(';'))):[['Nombre','WhatsApp','Enlace WhatsApp','Email','Rubro','Negocio','Fecha de Registro','Última Sincronización','Acepta aliados'].map(q).join(';')]
   .concat(L.map(x=>[x.full_name,x.whatsapp,waLink(x.whatsapp),x.email,RUB[x.business_category]||x.business_category,x.business_name||'',d10(x.created_at),dt(x.last_sync_at),x.consent_partners?'Sí':'No'].map(q).join(';')));
- const b=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='cartera-free-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();}
+ const b=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(al?'aliados-con-permiso-':'cartera-interna-')+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();}
 if(/access_token=/.test(location.hash)){const q=new URLSearchParams(location.hash.slice(1));keep({access_token:q.get('access_token'),refresh_token:q.get('refresh_token'),expires_in:+q.get('expires_in')||3600});history.replaceState(null,'',location.pathname);}
 $('#out').onclick=()=>{sess=null;localStorage.removeItem(LS);login();};
 main();})();
