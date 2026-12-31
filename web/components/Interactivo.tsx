@@ -16,7 +16,8 @@ export function Tema() {
   return (
     <button type="button" className="btn-ico" onClick={cambiar}
       aria-label={oscuro ? 'Pasar a modo claro' : 'Pasar a modo oscuro'} title={oscuro ? 'Modo claro' : 'Modo oscuro'}>
-      <Icono n={oscuro ? 'sun' : 'moon'} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/luna.webp" alt="" width={22} height={22} />
     </button>
   );
 }
