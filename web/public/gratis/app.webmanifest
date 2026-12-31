@@ -1,0 +1,46 @@
+{
+ "lang": "es-AR",
+ "dir": "ltr",
+ "display": "standalone",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "background_color": "#242220",
+ "theme_color": "#242220",
+ "scope": "./",
+ "icons": [
+  {
+   "src": "app-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "app-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "app-512m.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/?app=vb-punto-de-venta-gratis",
+ "name": "VB Punto de Venta",
+ "short_name": "VB Ventas",
+ "description": "Punto de venta gratis: ventas, caja, stock, clientes y reportes.",
+ "start_url": "./usar#acceso",
+ "orientation": "any",
+ "categories": [
+  "business",
+  "productivity"
+ ],
+ "shortcuts": [
+  {
+   "name": "Vender",
+   "url": "./usar#panel/vender"
+  }
+ ]
+}

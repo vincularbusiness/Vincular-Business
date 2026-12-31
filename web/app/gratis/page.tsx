@@ -14,9 +14,12 @@ const WA_INSTALAR = wa('Hola! Quiero que me instalen VB Punto de Venta en mi com
 const WA_VB = wa('Hola! Uso VB Punto de Venta gratis y quiero conocer el Sistema Vincular Business.');
 
 const INCLUYE = [
+  'Las mismas pantallas del Sistema Vincular Business',
   'Venta rápida con buscador, lector de códigos y teclas F1–F12',
-  'Productos por unidad o por kilo, stock y aviso de mínimo',
-  'Caja con apertura, retiros, cierre y arqueo',
+  'Productos con foto y nombre automáticos por código de barras',
+  'Stock por unidad o por kilo, margen, vencimientos y aviso de mínimo',
+  'Caja con apertura, ingresos, egresos, arqueo y cierre',
+  'Clientes con fiado y cuenta corriente',
   'Efectivo con vuelto, débito, crédito y transferencia o QR',
   'Ticket para impresora térmica de 58 u 80 mm',
   'Reportes del día, la semana y el mes, y los más vendidos',
@@ -32,7 +35,7 @@ const ESCALONES = [
     p: ['Visita a tu negocio e instalación como programa', 'Carga de tus productos y precios desde tu lista', 'Impresora de tickets y lector de códigos configurados', 'Capacitación en el local: vender, caja, cierre y copias', 'La primera copia de seguridad hecha con vos', 'Consultas por WhatsApp durante 30 días'],
     cta: { txt: 'Que me lo instalen', url: WA_INSTALAR, pri: true }, nota: 'Consultá el precio por WhatsApp.' },
   { t: 'Sistema Vincular Business', s: 'Abono mensual · para crecer', dest: false,
-    p: ['Tu negocio en el celular y en varias computadoras', 'Varias cajas, usuarios y permisos', 'Clientes, fiado y cuenta corriente', 'Factura electrónica ARCA, proveedores y compras', 'Tienda online, Club de clientes y WhatsApp'],
+    p: ['Tu negocio en el celular y en varias computadoras', 'Varias cajas, usuarios y permisos', 'Presupuestos, etiquetas e informes completos', 'Factura electrónica ARCA, proveedores y compras', 'Tienda online, Club de clientes y WhatsApp'],
     cta: { txt: 'Ver las demos', url: '/#demos', pri: false } },
 ];
 
@@ -63,12 +66,12 @@ export default function Gratis() {
           <div className="wrap angosto" style={{ textAlign: 'center' }}>
             <p className="pastilla">Gratis para siempre · sin tarjeta · respaldo en la nube</p>
             <h1>Tu punto de venta, <em>gratis.</em></h1>
-            <p className="lead" style={{ marginInline: 'auto' }}>Vendé, controlá tu stock y tu caja desde el navegador de tu computadora. Empezás en un minuto y no necesitás instalar nada.</p>
+            <p className="lead" style={{ marginInline: 'auto' }}>Vendé, controlá tu stock y tu caja desde el navegador. Empezás en un minuto y no necesitás instalar nada.</p>
             <div className="ctas" style={{ justifyContent: 'center' }}>
               <a className="btn btn-pri" href={APP} target="_blank" rel="noopener"><Icono n="play" />Usarlo ahora gratis</a>
               <a className="btn btn-sec" href="#como">Cómo empezar</a>
             </div>
-            <p className="micro">Funciona mejor en computadora, con Chrome o Edge.</p>
+            <p className="micro">Funciona en computadora y celular, con Chrome o Edge.</p>
           </div>
         </section>
 

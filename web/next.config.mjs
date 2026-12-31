@@ -11,7 +11,7 @@ const config = {
   poweredByHeader: false,
   // la portada lee content/*.html al compilar: se incluyen en el paquete de la función
   outputFileTracingIncludes: { '/': ['./content/**'] },
-  // el punto de venta gratis es un HTML estático (public/pdv): /gratis/usar lo abre
+  // el punto de venta gratis se arma en AlmacenRAVE (tools/clientes/armar-free.sh): la página en public/pdv y su app (sw, ícono) en public/gratis
   async rewrites() {
     return [
       { source: '/gratis/usar', destination: '/pdv/index.html' },
@@ -32,6 +32,9 @@ const config = {
       { source: '/cartera/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'no-store' }] },
       { source: '/admin/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'no-store' }] },
       { source: '/pdv/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }, { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }] },
+      // la cámara es para leer códigos de barra con el celular (el navegador igual le pide permiso a la persona)
+      { source: '/gratis/usar', headers: [{ key: 'Permissions-Policy', value: 'camera=(self), microphone=(), geolocation=()' }, { key: 'X-Robots-Tag', value: 'noindex' }, { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }] },
+      { source: '/gratis/sw.js', headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }] },
       // las demos se piden siempre frescas: si no, se ve una versión vieja guardada en caché
       { source: '/d/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }, { key: 'CDN-Cache-Control', value: 'max-age=60' }, { key: 'Vercel-CDN-Cache-Control', value: 'max-age=60' }] },
       { source: '/assets/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] },
