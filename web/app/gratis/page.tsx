@@ -1,50 +1,33 @@
 import type { Metadata } from 'next';
 import '../home.css';
 import { Icono, Logo } from '@/components/Icono';
-import { PlanesWeb } from '@/components/PlanesWeb';
 import { CONTACTO, wa } from '@/lib/sitio';
 
 // Punto de venta gratis: se usa en el navegador. El instalado (pago único) lo hacemos nosotros; el precio no se publica.
 export const metadata: Metadata = {
   title: 'Punto de venta gratis',
-  description: 'VB Punto de Venta gratis: vendé, controlá tu stock y tu caja desde el navegador. Sin tarjeta, sin instalar nada y con respaldo gratis en la nube.',
+  description: 'VB Punto de Venta gratis: vendé, controlá tu stock y tu caja desde el navegador. Sin tarjeta y sin instalar nada.',
   alternates: { canonical: '/gratis' },
 };
 
 const APP = '/gratis/usar';
 const WA_INSTALAR = wa('Hola! Quiero que me instalen VB Punto de Venta en mi computadora (pago único). Mi negocio es: ');
-const WA_VB = wa('Hola! Uso VB Punto de Venta gratis y quiero conocer el Sistema Vincular Business.');
 
 const INCLUYE = [
-  'Las mismas pantallas del Sistema Vincular Business',
-  'Venta rápida con buscador, lector de códigos y teclas F1–F12',
-  'Productos con foto y nombre automáticos por código de barras',
-  'Stock por unidad o por kilo, margen, vencimientos y aviso de mínimo',
-  'Caja con apertura, ingresos, egresos, arqueo y cierre',
+  'Venta rápida con buscador, lector y teclas F1–F12',
+  'Efectivo con vuelto, débito, crédito y transferencia',
+  'Caja con apertura, arqueo y cierre',
+  'Stock por unidad o por kilo, con aviso de mínimo',
   'Clientes con fiado y cuenta corriente',
-  'Efectivo con vuelto, débito, crédito y transferencia o QR',
-  'Ticket para impresora térmica de 58 u 80 mm',
-  'Reportes del día, la semana y el mes, y los más vendidos',
-  'Importá tus productos desde una planilla de Excel',
-  'Respaldo gratis en la nube con tu correo o tu cuenta de Google',
-];
-
-const ESCALONES = [
-  { t: 'Gratis', s: 'En el navegador · para empezar hoy', dest: false,
-    p: ['1 caja, sin límite de productos ni ventas', 'Lo usás desde el navegador, sin instalar nada', 'Funciona sin internet una vez abierto', 'Respaldo gratis en la nube, si lo activás'],
-    cta: { txt: 'Abrir el punto de venta', url: APP, pri: false } },
-  { t: 'Instalado en tu computadora', s: 'Pago único · lo hacemos nosotros', dest: true, badge: 'Sin abono mensual',
-    p: ['Visita a tu negocio e instalación como programa', 'Carga de tus productos y precios desde tu lista', 'Impresora de tickets y lector de códigos configurados', 'Capacitación en el local: vender, caja, cierre y copias', 'La primera copia de seguridad hecha con vos', 'Consultas por WhatsApp durante 30 días'],
-    cta: { txt: 'Que me lo instalen', url: WA_INSTALAR, pri: true }, nota: 'Consultá el precio por WhatsApp.' },
-  { t: 'Sistema Vincular Business', s: 'Abono mensual · para crecer', dest: false,
-    p: ['Tu negocio en el celular y en varias computadoras', 'Varias cajas, usuarios y permisos', 'Presupuestos, etiquetas e informes completos', 'Factura electrónica ARCA, proveedores y compras', 'Tienda online, Club de clientes y WhatsApp'],
-    cta: { txt: 'Ver planes y precios', url: '#planes', pri: false } },
+  'Ticket para impresora térmica',
+  'Reportes del día, la semana y el mes',
+  'Importás tus productos desde Excel',
 ];
 
 const PREG = [
-  { p: '¿Es gratis de verdad?', r: 'Sí. El punto de venta en el navegador es gratis y sin tarjeta. No tiene vencimiento ni límite de productos o ventas. Al empezar te pedimos tu nombre y tu WhatsApp para darte soporte. Creás tu usuario con correo y clave para entrar, y queda guardado en tu equipo. El respaldo en la nube es opcional y también es gratis.' },
-  { p: '¿Dónde quedan mis datos?', r: 'Tus ventas, productos y clientes quedan en tu computadora, dentro del navegador. A nosotros sólo nos llegan tu nombre, tu WhatsApp, el negocio y el rubro. Si activás el respaldo gratis en la nube, además se guarda una copia protegida a tu nombre, que sólo vos podés recuperar con tu correo o tu cuenta de Google.' },
-  { p: '¿Qué pasa si borro el historial o cambio de computadora?', r: 'Con el respaldo en la nube activado, entrás con tu correo y recuperás tus productos, clientes y ventas. Sin respaldo, los datos del navegador se pierden: por eso te recomendamos activarlo.' },
+  { p: '¿Es gratis de verdad?', r: 'Sí. El punto de venta en el navegador es gratis y sin tarjeta. No tiene vencimiento ni límite de productos o ventas. Al empezar te pedimos tu nombre y tu WhatsApp para darte soporte. Creás tu usuario con correo y clave para entrar, y queda guardado en tu equipo.' },
+  { p: '¿Dónde quedan mis datos?', r: 'Tus ventas, productos y clientes quedan en tu computadora, dentro del navegador. A nosotros sólo nos llegan tu nombre, tu WhatsApp, el negocio y el rubro.' },
+  { p: '¿Qué pasa si borro el historial o cambio de computadora?', r: 'Si no guardaste una copia, los datos se pierden. Desde Configuración podés guardar una copia de seguridad y abrirla en otro equipo. El respaldo automático en la nube viene con los planes del Sistema Vincular Business.' },
   { p: '¿Qué cubre la instalación de pago único?', r: 'Vamos a tu negocio, lo instalamos como programa en tu computadora, cargamos tus productos desde la lista que nos pases, configuramos la impresora y el lector, te enseñamos a usarlo y hacemos la primera copia de seguridad con vos. Incluye 30 días de consultas por WhatsApp. Se paga una sola vez, sin abono.' },
   { p: '¿Necesita internet?', r: 'Sólo para abrirlo la primera vez desde la web. Después funciona sin conexión. La versión instalada no necesita internet nunca.' },
   { p: '¿Hace factura electrónica?', r: 'No: el ticket es un comprobante interno. La factura electrónica ARCA está en el Sistema Vincular Business.' },
@@ -66,85 +49,39 @@ export default function Gratis() {
       <main id="main">
         <section className="hero">
           <div className="wrap angosto" style={{ textAlign: 'center' }}>
-            <p className="pastilla">Gratis para siempre · sin tarjeta · respaldo en la nube</p>
             <h1>Tu punto de venta, <em>gratis.</em></h1>
             <p className="lead" style={{ marginInline: 'auto' }}>Vendé, controlá tu stock y tu caja desde el navegador. Empezás en un minuto y no necesitás instalar nada.</p>
             <div className="ctas" style={{ justifyContent: 'center' }}>
               <a className="btn btn-pri" href={APP} target="_blank" rel="noopener"><Icono n="play" />Usarlo ahora gratis</a>
-              <a className="btn btn-sec" href="#como">Cómo empezar</a>
             </div>
-            <p className="micro">Funciona en computadora y celular, con Chrome o Edge.</p>
+            <p className="micro">Creás tu usuario, cargás tus productos y vendés. Computadora o celular, con Chrome o Edge.</p>
           </div>
         </section>
 
-        <section className="sec" id="como">
+        <section className="sec alt free-c">
           <div className="wrap">
-            <div className="sec-head"><h2>Empezás en <em>tres pasos</em></h2></div>
-            <ol className="pasos">
-              <li><span>1</span><div><h3>Abrilo</h3><p>Tocá «Usarlo ahora gratis». Se abre en el navegador, sin instalar nada. Completás los datos de tu negocio, creás tu usuario y listo.</p></div></li>
-              <li><span>2</span><div><h3>Cargá tus productos</h3><p>Uno por uno o todos juntos desde una planilla de Excel.</p></div></li>
-              <li><span>3</span><div><h3>Activá el respaldo</h3><p>Con tu correo o tu cuenta de Google, gratis. Así no perdés nada si cambiás de computadora.</p></div></li>
-            </ol>
-          </div>
-        </section>
-
-        <section className="sec alt">
-          <div className="wrap">
-            <div className="sec-head"><h2>Todo lo que necesitás <em>para vender</em></h2></div>
-            <div className="demo lista" style={{ maxWidth: 860, margin: '0 auto' }}>
-              <ul style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))' }}>{INCLUYE.map((x) => <li key={x}><Icono n="check" />{x}</li>)}</ul>
+            <div className="free-g">
+              <div className="demo lista">
+                <h2>Qué <em>incluye</em></h2>
+                <ul>{INCLUYE.map((x) => <li key={x}><Icono n="check" />{x}</li>)}</ul>
+              </div>
+              <div className="free-d">
+                <div className="demo lista">
+                  <h3>¿Lo querés instalado en tu computadora?</h3>
+                  <p>Vamos a tu negocio, cargamos tus productos, configuramos impresora y lector, y te enseñamos a usarlo. Pago único, sin abono. El precio, por WhatsApp.</p>
+                  <a className="btn btn-pri btn-block" href={WA_INSTALAR} target="_blank" rel="noopener noreferrer">Que me lo instalen<Icono n="arrow" /></a>
+                </div>
+                <div className="demo lista">
+                  <h3>¿Necesitás más?</h3>
+                  <p>Factura ARCA, tienda online, Club de clientes, varias cajas y respaldo en la nube. Pasás con tus productos y ventas.</p>
+                  <a className="btn btn-sec btn-block" href="/#planes">Conocer el sistema completo<Icono n="arrow" /></a>
+                </div>
+              </div>
             </div>
-          </div>
-        </section>
-
-        <section className="sec">
-          <div className="wrap">
-            <div className="sec-head">
-              <h2>Empezá gratis, <em>crecé cuando quieras</em></h2>
-              <p className="sec-sub">Tres escalones. Pasás de uno al otro sin perder tus productos ni tus ventas.</p>
-            </div>
-            <div className="demos">
-              {ESCALONES.map((e) => (
-                <article key={e.t} className={e.dest ? 'demo lista demo-dest' : 'demo lista'}>
-                  {e.badge && <p className="demo-badge">{e.badge}</p>}
-                  <div className="demo-top"><h3>{e.t}</h3></div>
-                  <p className="modelo">{e.s}</p>
-                  <ul>{e.p.map((x) => <li key={x}><Icono n="check" />{x}</li>)}</ul>
-                  <a className={`btn ${e.cta.pri ? 'btn-pri' : 'btn-sec'} btn-block`} href={e.cta.url} target={e.cta.url.startsWith('#') ? undefined : '_blank'} rel="noopener noreferrer">{e.cta.txt}<Icono n="arrow" /></a>
-                  {e.nota && <p className="demo-acceso">{e.nota}</p>}
-                </article>
-              ))}
-            </div>
-            <p className="aclara">La versión gratis guarda los datos en el navegador de tu computadora. Con el respaldo en la nube activado, se guarda además una copia protegida a tu nombre. Más detalles en la <a href="/legal">información legal</a>.</p>
-          </div>
-        </section>
-
-        <div className="v3">
-          <section className="blk" id="planes">
-            <div className="w">
-              <div className="head"><span className="eyb">Cuando quieras más</span><h2>Mirá qué suma <em>cada plan</em></h2><p className="v-lead">Pasamos tus productos y ventas del gratis: no empezás de cero.</p></div>
-              <PlanesWeb origen=" Uso el punto de venta gratis." />
-              <p className="v-aclara">Los sistemas personalizados por rubro (taller, servicio técnico, óptica, contable, camping, estacionamiento, ONG) arrancan en el plan Pro. <a href="/#demos">Ver las demos</a></p>
-            </div>
-          </section>
-        </div>
-
-        <section className="sec alt faq-sec" id="faq">
-          <div className="wrap angosto">
-            <details className="faq-todas">
+            <details className="faq-todas" id="faq">
               <summary><span className="btn btn-sec">Preguntas frecuentes</span></summary>
               <div className="faq">{PREG.map((q) => <details key={q.p}><summary>{q.p}</summary><p>{q.r}</p></details>)}</div>
             </details>
-          </div>
-        </section>
-
-        <section className="cierre">
-          <div className="wrap cierre-in">
-            <h2>¿Te ayudamos <em>a empezar?</em></h2>
-            <p className="cierre-lead">Escribinos y te acompañamos a cargar tus productos, o te contamos cómo pasar al sistema completo.</p>
-            <div className="ctas">
-              <a className="btn btn-pri" href={WA_VB} target="_blank" rel="noopener noreferrer"><Icono n="msg" />WhatsApp · {CONTACTO.whatsappVisible}</a>
-            </div>
           </div>
         </section>
       </main>
