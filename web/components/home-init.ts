@@ -119,8 +119,8 @@ const onKey=e=>{if(e.key==='Escape')cerrarVisor()};document.addEventListener('ke
 dsl.parentElement.addEventListener('click',e=>{const a=e.target.closest('a.ds,a.dc,a.dr');if(!a)return;e.preventDefault();abrirVisor(a.getAttribute('href'),(a.dataset.t||a.querySelector('b').textContent))});
 
 /* preguntas y demás demos: cerradas, se abren con su botón en la misma página */
-const fq=$('faq'),fqb=$('faqb');const faqVer=(v)=>{fq.hidden=!v;fqb.setAttribute('aria-expanded',String(v));fqb.textContent=v?'Cerrar las preguntas':'Preguntas frecuentes'};
-fqb.addEventListener('click',()=>{const v=fq.hidden;faqVer(v);if(v)fq.scrollIntoView({behavior:dQuieto?'auto':'smooth',block:'start'})});
+const fq=$('faq'),fqb=$('faqb');const faqVer=(v)=>{fq.hidden=!v};
+fqb.addEventListener('click',()=>{faqVer(false);if(location.hash==='#faq')history.replaceState(null,'',location.pathname+location.search);$('nosotros').scrollIntoView({block:'center'})});
 const faqHash=()=>{if(location.hash==='#faq'){faqVer(true);fq.scrollIntoView({block:'start'})}};
 const faqLink=e=>{const a=e.target.closest('a[href$="#faq"]');if(a)faqVer(true)};document.addEventListener('click',faqLink,true);faqHash();addEventListener('hashchange',faqHash);
 const mb=$('masb');if(mb){const mas=$('mas'),n=mas.querySelectorAll('.dc').length;const t=()=>{const v=mas.classList.contains('todas');mb.textContent=v?'Ver menos':`Ver las ${n} demos`;mb.setAttribute('aria-expanded',String(v))};t();mb.addEventListener('click',()=>{mas.classList.toggle('todas');t();if(!mas.classList.contains('todas'))mas.scrollIntoView({block:'start'})})}

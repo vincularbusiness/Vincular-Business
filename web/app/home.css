@@ -670,3 +670,10 @@ main#main~.pie .micro{color:#a0a3ad}
 .faq-todas[open]>.faq{margin-top:24px}.sec.faq-sec{padding-block:40px}
 .v3 .v-nav nav a{white-space:nowrap}@media(min-width:561px){.v3 .v-logo span{white-space:nowrap}}
 @media(max-width:1180px){.v3 .v-nav nav{gap:18px;font-size:.88rem}}
+
+/* 2027-01-02 · Gratis en la barra de arriba (en el celular, en la portada) y «Somos de Salta» sin botones */
+.v3 .v-nav .v-free{margin-right:10px;border-color:var(--or);color:var(--ord)}.v3 .v-hero .h-free{display:none}
+@media(max-width:980px){.v3 .v-nav .v-free{display:none}.v3 .v-hero .h-free{display:inline-flex}}
+.v3 .nos-c{grid-template-columns:minmax(0,1fr);text-align:center}.v3 .nos-c .v-lead{margin-inline:auto}
+.v3 #faqb{display:flex;margin:22px auto 0}
+.v3 .v-nav .v-free{white-space:nowrap}@media(min-width:981px) and (max-width:1240px){.v3 .v-nav nav{gap:13px;font-size:.82rem}.v3 .v-nav .v-btn{padding:8px 13px;font-size:.82rem}.v3 .v-nav .v-logo{font-size:1rem}.v3 .v-nav .w{padding-inline:24px}}

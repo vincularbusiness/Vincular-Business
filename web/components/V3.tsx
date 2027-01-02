@@ -38,7 +38,7 @@ export function Pie() {
         </div>
         <nav aria-label="Clientes"><h4>Clientes</h4>
           <a href={PORTAL}>Portal del cliente</a>
-          <a href="/gratis">Punto de venta gratis</a>
+          <a href="/gratis">Punto de venta gratis</a><a href="/#faq">Preguntas frecuentes</a>
         </nav>
         <nav aria-label="Legal"><h4>Legal</h4>
           <a href="/legal#terminos">Términos y condiciones</a>
