@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { montarPlanes } from '@/lib/planes-web';
 // Interacciones de la portada: tablet por rubros, antes/después, rubros, planes y pasarelas. Devuelve la función de limpieza.
 export function initHome(): () => void {
 
@@ -71,13 +72,7 @@ function rb(k){[...rt.children].forEach((b,j)=>b.classList.toggle('on',j===k));c
 rb(0);
 
 /* ===== PLANES ===== */
-const EP=[['Base','Ordená tu negocio',62500,'Incluye',['Punto de venta, lector y balanza','Caja y su control, stock, compras y proveedores','Clientes, sellos y cupones, fiado y factura ARCA','Informes de ventas y calendario','Funciona sin internet y sin luz','Usuarios con permisos y auditoría']],['Crecer','Sumá un canal',87500,'Todo Base, y además',['1 módulo a elección: Club completo, equipo, logística, tienda online o paquete de tu rubro','Listas de precios y costos en dólares','Producción con receta','Toma de inventario con el celular']],['Pro','Manejalo con datos',119000,'Todo Crecer, y además',['3 módulos a elección en total','Finanzas y cartera de cheques','Turnos automáticos por WhatsApp','Cartelera TV y estudio de diseño','Sistema personalizado de tu rubro']],['Total','Todo el sistema',175000,'Todo Pro, y además',['Todos los módulos','Asistente con IA por voz y escrito','Lee facturas de proveedores con IA','Contabilidad completa y bots','Prioridad en soporte']]];
-const PE=[['2 años',.25,24],['Anual',.2,12],['Semestral',.1,6],['Trimestral',.05,3],['Mensual',0,1]];
-const per=$('per'),esc=$('esc4'),fm=n=>'$ '+Math.round(n).toLocaleString('es-AR');
-PE.forEach((p,k)=>{const b=document.createElement('button');b.innerHTML=`<b>${p[0]}</b><small>${p[1]?'−'+p[1]*100+'%':'sin dto.'}</small>`;b.onclick=()=>pr(k);per.appendChild(b)});
-function pr(k){[...per.children].forEach((b,j)=>b.classList.toggle('on',j===k));const [,d,m]=PE[k];
- esc.innerHTML=EP.map((p,i)=>{const mes=p[2]*(1-d);return `<article class="e4${i===2?' hot':''}">${i===2?'<span class="tg">Recomendado</span>':''}<span class="v-n">${i+1}</span><h3>${p[0]}</h3><p class="lema">${p[1]}</p><div class="pbox"><div class="pm">${fm(mes)}<span> /mes</span></div><div class="was">${d?`<s>${fm(p[2])}</s> mes a mes`:'&nbsp;'}</div><div class="pt">${m===1?'Se paga por mes':`Total ${fm(mes*m)} por ${m} meses`}</div></div><div class="sm">${p[3]}</div><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul></article>`}).join('')}
-pr(0);
+montarPlanes($('per'),$('esc4'));
 const dtr=$('dtr'),dnav=$('dnav'),dsl=$('dsl'),DS=[...dtr.children];let di=0,dT,dHover=false;
 DS.forEach((s,k)=>{const b=document.createElement('button');b.textContent=s.querySelector('b').textContent.split(',')[0];b.onclick=()=>{dgo(k);dRe()};dnav.appendChild(b)});
 function dmark(){[...dnav.children].forEach((b,j)=>b.classList.toggle('on',j===di))}
@@ -123,7 +118,12 @@ function abrirVisor(url,nombre){cerrarVisor();clearInterval(dT);
 const onKey=e=>{if(e.key==='Escape')cerrarVisor()};document.addEventListener('keydown',onKey);
 dsl.parentElement.addEventListener('click',e=>{const a=e.target.closest('a.ds,a.dc,a.dr');if(!a)return;e.preventDefault();abrirVisor(a.getAttribute('href'),(a.dataset.t||a.querySelector('b').textContent))});
 
-if(location.hash==='#faq'){const f=document.querySelector('.faq-t');if(f)f.open=true}
+/* preguntas y demás demos: cerradas, se abren con su botón en la misma página */
+const fq=$('faq'),fqb=$('faqb');const faqVer=(v)=>{fq.hidden=!v;fqb.setAttribute('aria-expanded',String(v));fqb.textContent=v?'Cerrar las preguntas':'Preguntas frecuentes'};
+fqb.addEventListener('click',()=>{const v=fq.hidden;faqVer(v);if(v)fq.scrollIntoView({behavior:dQuieto?'auto':'smooth',block:'start'})});
+const faqHash=()=>{if(location.hash==='#faq'){faqVer(true);fq.scrollIntoView({block:'start'})}};
+const faqLink=e=>{const a=e.target.closest('a[href$="#faq"]');if(a)faqVer(true)};document.addEventListener('click',faqLink,true);faqHash();addEventListener('hashchange',faqHash);
+const mb=$('masb');if(mb){const mas=$('mas'),n=mas.querySelectorAll('.dc').length;const t=()=>{const v=mas.classList.contains('todas');mb.textContent=v?'Ver menos':`Ver las ${n} demos`;mb.setAttribute('aria-expanded',String(v))};t();mb.addEventListener('click',()=>{mas.classList.toggle('todas');t();if(!mas.classList.contains('todas'))mas.scrollIntoView({block:'start'})})}
 document.querySelectorAll('.nfc').forEach(el=>mkObs(([e])=>el.classList.toggle('paused',!e.isIntersecting)).observe(el));
-return()=>{cerrarVisor();document.removeEventListener('keydown',onKey);clearInterval(timer);clearInterval(dT);cancelAnimationFrame(lgRaf);OBS.forEach(o=>o.disconnect());document.removeEventListener('visibilitychange',onVis)};
+return()=>{cerrarVisor();document.removeEventListener('click',faqLink,true);removeEventListener('hashchange',faqHash);document.removeEventListener('keydown',onKey);clearInterval(timer);clearInterval(dT);cancelAnimationFrame(lgRaf);OBS.forEach(o=>o.disconnect());document.removeEventListener('visibilitychange',onVis)};
 }

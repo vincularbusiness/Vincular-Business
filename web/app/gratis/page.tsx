@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import '../home.css';
 import { Icono, Logo } from '@/components/Icono';
+import { PlanesWeb } from '@/components/PlanesWeb';
 import { CONTACTO, wa } from '@/lib/sitio';
 
 // Punto de venta gratis: se usa en el navegador. El instalado (pago único) lo hacemos nosotros; el precio no se publica.
@@ -36,7 +38,7 @@ const ESCALONES = [
     cta: { txt: 'Que me lo instalen', url: WA_INSTALAR, pri: true }, nota: 'Consultá el precio por WhatsApp.' },
   { t: 'Sistema Vincular Business', s: 'Abono mensual · para crecer', dest: false,
     p: ['Tu negocio en el celular y en varias computadoras', 'Varias cajas, usuarios y permisos', 'Presupuestos, etiquetas e informes completos', 'Factura electrónica ARCA, proveedores y compras', 'Tienda online, Club de clientes y WhatsApp'],
-    cta: { txt: 'Ver las demos', url: '/#demos', pri: false } },
+    cta: { txt: 'Ver planes y precios', url: '#planes', pri: false } },
 ];
 
 const PREG = [
@@ -108,7 +110,7 @@ export default function Gratis() {
                   <div className="demo-top"><h3>{e.t}</h3></div>
                   <p className="modelo">{e.s}</p>
                   <ul>{e.p.map((x) => <li key={x}><Icono n="check" />{x}</li>)}</ul>
-                  <a className={`btn ${e.cta.pri ? 'btn-pri' : 'btn-sec'} btn-block`} href={e.cta.url} target={e.cta.url.startsWith('/#') ? undefined : '_blank'} rel="noopener noreferrer">{e.cta.txt}<Icono n="arrow" /></a>
+                  <a className={`btn ${e.cta.pri ? 'btn-pri' : 'btn-sec'} btn-block`} href={e.cta.url} target={e.cta.url.startsWith('#') ? undefined : '_blank'} rel="noopener noreferrer">{e.cta.txt}<Icono n="arrow" /></a>
                   {e.nota && <p className="demo-acceso">{e.nota}</p>}
                 </article>
               ))}
@@ -117,10 +119,22 @@ export default function Gratis() {
           </div>
         </section>
 
-        <section className="sec alt">
+        <div className="v3">
+          <section className="blk" id="planes">
+            <div className="w">
+              <div className="head"><span className="eyb">Cuando quieras más</span><h2>Mirá qué suma <em>cada plan</em></h2><p className="v-lead">Pasamos tus productos y ventas del gratis: no empezás de cero.</p></div>
+              <PlanesWeb origen=" Uso el punto de venta gratis." />
+              <p className="v-aclara">Los sistemas personalizados por rubro (taller, servicio técnico, óptica, contable, camping, estacionamiento, ONG) arrancan en el plan Pro. <a href="/#demos">Ver las demos</a></p>
+            </div>
+          </section>
+        </div>
+
+        <section className="sec alt faq-sec" id="faq">
           <div className="wrap angosto">
-            <div className="sec-head"><h2>Preguntas <em>frecuentes</em></h2></div>
-            <div className="faq">{PREG.map((q) => <details key={q.p}><summary>{q.p}</summary><p>{q.r}</p></details>)}</div>
+            <details className="faq-todas">
+              <summary><span className="btn btn-sec">Preguntas frecuentes</span></summary>
+              <div className="faq">{PREG.map((q) => <details key={q.p}><summary>{q.p}</summary><p>{q.r}</p></details>)}</div>
+            </details>
           </div>
         </section>
 
