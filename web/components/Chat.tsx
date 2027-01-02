@@ -7,12 +7,12 @@ import { Icono } from './Icono';
 import { PORTAL, SOPORTE, WA_PRUEBA } from '@/lib/sitio';
 
 const FIREBASE = {
-  apiKey: 'AIzaSyCIm2QWiHGuMU846qtfoSBdi4j_7tfDedA',
-  authDomain: 'rave-holding.firebaseapp.com',
-  projectId: 'rave-holding',
-  storageBucket: 'rave-holding.firebasestorage.app',
-  messagingSenderId: '770821596165',
-  appId: '1:770821596165:web:bd124af2976ccb9736686c',
+  apiKey: 'AIzaSyA_wrhu1tQfJ1YLPUQW02CRow_W_a2Z48A',
+  authDomain: 'vincular-business-5279e.firebaseapp.com',
+  projectId: 'vincular-business-5279e',
+  storageBucket: 'vincular-business-5279e.firebasestorage.app',
+  messagingSenderId: '545253967176',
+  appId: '1:545253967176:web:c961bf06cb74a2da459f7d',
 };
 const CLAVE = 'vb_web_chat_id';
 const MOTIVOS: Record<string, string> = {

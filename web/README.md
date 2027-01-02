@@ -25,4 +25,4 @@ npm install
 npm run dev     # http://localhost:3000
 npm run build
 ```
-Vercel: proyecto `vincular-business` (equipo rave-holding), Root Directory `web`, sin variables de entorno. Cada push a `main` publica solo.
+Vercel: proyecto `vincular-business` (cuenta VincularBusiness), Root Directory `web`, sin variables de entorno. Cada push a `main` publica solo.
