@@ -42,7 +42,7 @@ const ESCALONES = [
 ];
 
 const PREG = [
-  { p: '¿Es gratis de verdad?', r: 'Sí. El punto de venta en el navegador es gratis y sin tarjeta. No tiene vencimiento ni límite de productos o ventas. Al empezar te pedimos tu nombre y tu WhatsApp para darte soporte. Crear una cuenta es opcional: sólo hace falta si querés el respaldo en la nube.' },
+  { p: '¿Es gratis de verdad?', r: 'Sí. El punto de venta en el navegador es gratis y sin tarjeta. No tiene vencimiento ni límite de productos o ventas. Al empezar te pedimos tu nombre y tu WhatsApp para darte soporte. Creás tu usuario con correo y clave para entrar, y queda guardado en tu equipo. El respaldo en la nube es opcional y también es gratis.' },
   { p: '¿Dónde quedan mis datos?', r: 'Tus ventas, productos y clientes quedan en tu computadora, dentro del navegador. A nosotros sólo nos llegan tu nombre, tu WhatsApp, el negocio y el rubro. Si activás el respaldo gratis en la nube, además se guarda una copia protegida a tu nombre, que sólo vos podés recuperar con tu correo o tu cuenta de Google.' },
   { p: '¿Qué pasa si borro el historial o cambio de computadora?', r: 'Con el respaldo en la nube activado, entrás con tu correo y recuperás tus productos, clientes y ventas. Sin respaldo, los datos del navegador se pierden: por eso te recomendamos activarlo.' },
   { p: '¿Qué cubre la instalación de pago único?', r: 'Vamos a tu negocio, lo instalamos como programa en tu computadora, cargamos tus productos desde la lista que nos pases, configuramos la impresora y el lector, te enseñamos a usarlo y hacemos la primera copia de seguridad con vos. Incluye 30 días de consultas por WhatsApp. Se paga una sola vez, sin abono.' },
@@ -81,7 +81,7 @@ export default function Gratis() {
           <div className="wrap">
             <div className="sec-head"><h2>Empezás en <em>tres pasos</em></h2></div>
             <ol className="pasos">
-              <li><span>1</span><div><h3>Abrilo</h3><p>Tocá «Usarlo ahora gratis». Se abre en el navegador, sin instalar nada. Completás cuatro datos y listo.</p></div></li>
+              <li><span>1</span><div><h3>Abrilo</h3><p>Tocá «Usarlo ahora gratis». Se abre en el navegador, sin instalar nada. Completás los datos de tu negocio, creás tu usuario y listo.</p></div></li>
               <li><span>2</span><div><h3>Cargá tus productos</h3><p>Uno por uno o todos juntos desde una planilla de Excel.</p></div></li>
               <li><span>3</span><div><h3>Activá el respaldo</h3><p>Con tu correo o tu cuenta de Google, gratis. Así no perdés nada si cambiás de computadora.</p></div></li>
             </ol>
