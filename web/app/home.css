@@ -682,3 +682,4 @@ main#main~.pie .micro{color:#a0a3ad}
 .free-g h2{font-size:1.7rem;margin-bottom:14px}.free-g h3{font-size:1.15rem;margin-bottom:8px}.free-g .demo{padding:24px}.free-g .demo p{margin-bottom:16px;color:var(--mut)}
 .free-d{display:grid;gap:18px}.free-d .demo{display:flex;flex-direction:column}.free-d .btn{margin-top:auto}
 @media(max-width:820px){.free-g{grid-template-columns:1fr}}
+.sec.free-p{padding-block:36px 40px}.free-p .sec-head{margin-bottom:22px}

@@ -53,8 +53,20 @@ export default function Gratis() {
             <p className="lead" style={{ marginInline: 'auto' }}>Vendé, controlá tu stock y tu caja desde el navegador. Empezás en un minuto y no necesitás instalar nada.</p>
             <div className="ctas" style={{ justifyContent: 'center' }}>
               <a className="btn btn-pri" href={APP} target="_blank" rel="noopener"><Icono n="play" />Usarlo ahora gratis</a>
+              <a className="btn btn-sec" href="#como">Cómo empezar</a>
             </div>
             <p className="micro">Creás tu usuario, cargás tus productos y vendés. Computadora o celular, con Chrome o Edge.</p>
+          </div>
+        </section>
+
+        <section className="sec free-p" id="como">
+          <div className="wrap">
+            <div className="sec-head"><h2>Empezás en <em>tres pasos</em></h2></div>
+            <ol className="pasos">
+              <li><span>1</span><div><h3>Abrilo</h3><p>Tocá «Usarlo ahora gratis». Se abre en el navegador, sin instalar nada. Completás los datos de tu negocio, creás tu usuario y listo.</p></div></li>
+              <li><span>2</span><div><h3>Cargá tus productos</h3><p>Uno por uno o todos juntos desde una planilla de Excel.</p></div></li>
+              <li><span>3</span><div><h3>Abrí la caja y vendé</h3><p>Poné el efectivo inicial, buscá o escaneá el producto y tocá Cobrar. Cada tanto, guardá una copia desde Configuración.</p></div></li>
+            </ol>
           </div>
         </section>
 
