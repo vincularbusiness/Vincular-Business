@@ -11,14 +11,14 @@ export const metadata: Metadata = {
   description: descripcion,
   alternates: { canonical: '/' },
   robots: { index: true, follow: true },
-  icons: { icon: '/favicon.svg', apple: '/assets/icon-app-512.png' },
+  icons: { icon: '/favicon.svg?v=2', apple: '/assets/icon-app-512.png?v=2' },
   openGraph: {
     type: 'website', locale: 'es_AR', siteName: 'Vincular Business', url: '/',
     title: 'Vincular Business · Tu negocio en orden, con todo en un solo sistema',
     description: descripcion,
-    images: [{ url: '/assets/og-image.png', width: 1200, height: 630, alt: 'Vincular Business' }],
+    images: [{ url: '/assets/og-image.png?v=2', width: 1200, height: 630, alt: 'Vincular Business' }],
   },
-  twitter: { card: 'summary_large_image', images: ['/assets/og-image.png'] },
+  twitter: { card: 'summary_large_image', images: ['/assets/og-image.png?v=2'] },
 };
 
 export const viewport: Viewport = {

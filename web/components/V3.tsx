@@ -3,9 +3,9 @@ import { CONTACTO, PORTAL, wa } from '@/lib/sitio';
 export function V3Logo({ href = '/' }: { href?: string }) {
   return (
     <a className="v-logo" href={href} aria-label="Vincular Business, inicio">
-      <svg viewBox="0 0 110 100" aria-hidden="true">
-        <path d="M8 20 L38 80 L68 20" fill="none" stroke="currentColor" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" />
-        <g fill="none" stroke="#FF7A1A" strokeWidth="8" strokeLinecap="round"><path d="M82 18a22 22 0 0 1 0 26" /><path d="M97 7a40 40 0 0 1 0 48" /></g>
+      <svg viewBox="26 35 147 117" aria-hidden="true">
+        <path d="M38 62L76 140L114 62" fill="none" stroke="currentColor" strokeWidth="21" strokeLinecap="round" strokeLinejoin="round" />
+        <g fill="none" stroke="#FF7A1A" strokeWidth="12" strokeLinecap="round"><path d="M134.41 55.55A45 45 0 0 1 134.41 108.45" /><path d="M152.20 42.62A67 67 0 0 1 152.20 121.38" /></g>
       </svg>
       <span>Vincular <b>Business</b></span>
     </a>
